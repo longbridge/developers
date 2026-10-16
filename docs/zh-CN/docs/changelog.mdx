@@ -7,6 +7,20 @@ sidebar_icon: newspaper
 description: 'Longbridge OpenAPI、CLI、MCP 与 SDK 的更新日志，按时间倒序列出新增命令、接口、MCP 工具及其他变更。'
 ---
 
+## 2026-12-15
+
+### API
+
+- **[时间条件单](/zh-CN/docs/trade/order/submit#时间条件单)** — 下单与多腿下单支持传入 `delayed_until`，订单先进入监控（`DelayedNotReported`），到达指定时间（最长 90 天）后自动提交；可通过[改单](/zh-CN/docs/trade/order/replace)修改或清除提交时间，订单查询接口同步返回该字段
+
+### CLI
+
+- **[时间条件单](/zh-CN/docs/cli/orders/order#定时下单)** — `order buy` / `order sell` 新增 `--delayed-until`（Unix 秒或带时区的 RFC3339 时间）；`order replace --delayed-until` 修改提交时间，传 `clear` 则立即提交。提交时间会显示在预览中并计入确认码，`order detail` 也会显示该时间
+
+### MCP
+
+- **时间条件单** — `submit_order`、`submit_multileg_order`、`replace_order` 新增 `delayed_until` 参数（Unix 秒或带时区的 RFC3339 时间；`replace_order` 还可传 `"clear"`）。提交时间会显示在试运行预览中并计入确认码
+
 ## 2026-12-05
 
 ### CLI v0.34.0

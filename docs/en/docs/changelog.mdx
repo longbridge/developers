@@ -7,6 +7,20 @@ sidebar_icon: newspaper
 description: 'Release notes for Longbridge OpenAPI, CLI, MCP and SDKs, newest first: new commands, API endpoints, MCP tools and other changes.'
 ---
 
+## 2026-12-15
+
+### API
+
+- **[Time-condition orders](/docs/trade/order/submit#time-condition-orders)** — pass `delayed_until` when submitting a regular or multi-leg order to have it held (`DelayedNotReported`) and sent automatically at a set time, up to 90 days ahead; change or clear the time with [Replace Order](/docs/trade/order/replace), and read it back from the order query APIs
+
+### CLI
+
+- **[Time-condition orders](/docs/cli/orders/order#schedule-an-order)** — `order buy` / `order sell` take `--delayed-until` (Unix seconds or an RFC3339 time with an offset); `order replace --delayed-until` changes the time, or `clear` submits the order now. The time is part of the preview and the confirmation code, and `order detail` shows it
+
+### MCP
+
+- **Time-condition orders** — `submit_order`, `submit_multileg_order` and `replace_order` take `delayed_until` (Unix seconds or an RFC3339 time with an offset; `replace_order` also takes `"clear"`). The time is shown in the dry-run preview and covered by the confirmation code
+
 ## 2026-12-05
 
 ### CLI v0.34.0

@@ -35,6 +35,18 @@ longbridge order buy TSLA.US 100 --price 250.00 --execute <CODE>
 
 Replace `<CODE>` with the confirmation code printed by the preview.
 
+### Schedule an order
+
+```bash
+# Hold the order and submit it at 09:30 Hong Kong time on 16 Dec (up to 90 days ahead)
+longbridge order buy 700.HK 100 --price 400 --delayed-until 2026-12-16T09:30:00+08:00
+# Move the time, or submit it now
+longbridge order replace 701276261045858304 --qty 100 --delayed-until 2026-12-17T09:30:00+08:00
+longbridge order replace 701276261045858304 --qty 100 --delayed-until clear
+```
+
+A [time-condition order](/docs/trade/order/submit#time-condition-orders) stays in `DelayedNotReported` until its time. `--delayed-until` takes Unix seconds or an RFC3339 time with an offset, and works with `LO`, `MO`, `LIT` and `MIT` orders, plus `ELO` in Hong Kong. The time is part of the preview and the confirmation code; `order detail` shows it.
+
 ### Cancel an open order
 
 ```bash
@@ -59,6 +71,7 @@ longbridge order replace 701276261045858304 --qty 5 --price 350.00
 | Option | Description | Default |
 | ------ | ----------- | ------- |
 | `--execute` | Confirmation code printed by the preview of `buy`, `sell`, `cancel` or `replace`; without it nothing is sent | — |
+| `--delayed-until` | `buy` / `sell`: hold the order and submit it at this time (Unix seconds or RFC3339 with an offset, up to 90 days ahead). `replace`: a new time, or `clear` to submit it now | — |
 
 ## Requirements
 
