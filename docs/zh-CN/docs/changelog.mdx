@@ -66,6 +66,19 @@ description: 'Longbridge OpenAPI、CLI、MCP 与 SDK 的更新日志，按时间
 - **修复：`deposits` 只返回 10 条** — 每页最多 20 条
 - 完整内容见 [MCP 更新日志](/zh-CN/docs/mcp/release-notes)
 
+### SDK v5.6.0
+
+- **AP 账户的资金与权益记录** — `AssetContext` 新增只读接口，查询 token 所属账户的资金往来、活动奖励和卡券，六种语言均可用：`bank_cards()`（绑定的银行卡，含验证、见证与绑定状态，以及 eDDA / 银证 / FPS 授权）、`edda_applications(card_id, currency)`、`stock_transfers_in()` / `stock_transfers_out()`、`reward_records()`、`coupons()`、`coupon_orders(card_id, type)`、`deposits()` 与 `withdrawals()`。需要 `account.read` 权限，仅限 AP（香港）账户：US 账户的会话在发出请求前即返回地区错误
+  - 状态码为带类型的枚举，同时保留服务端的原始代码（`<字段>_raw`），SDK 尚未收录的新代码不会丢失
+  - `coupons()` 为每种卡券的专属条款建模（佣金、行情、股票、平台费、新股、利息、加密货币、AI 权益等），代码含义以长桥 App 的解读为准
+  - `deposits()` 与 `withdrawals()` 新增日期筛选并返回 `has_more`。`deposits()` 每页最多请求 20 条，因为页大小超过 20 时入金列表只返回 10 条
+  - 不收录持有人姓名、通讯地址、证件与凭证图片以及兑换密钥；账号按服务端返回原样提供
+- **`CashInfo.redemption_cash`** — [账户余额](/zh-CN/docs/trade/asset/account)接口为每个币种返回的可赎回现金，此前被 SDK 丢弃
+- **[业务分部](/zh-CN/docs/fundamental/fundamental/business-segments)返回完整数据** — `business_segments()` 新增财报期标签与起止日期、同比变化、各分部的绝对金额 `value` 与稳定标识 `id`，以及地区分布 `regionals`
+- **修复：网格与多腿下单接受带前导零的港股代码** — 5.5.0 仅在交易与资产接口中把 `00700.HK` 规范化为 `700.HK`，现在网格与多腿下单同样处理
+- **修复：无效的基金筛选条件会报错而不再被忽略（C / C++ / Java）** — `FundContext.funds` 此前会丢掉不是合法 JSON 的 `filter`，返回未经筛选的全部基金；现在返回错误，与 Node.js、Python 一致
+- **Go SDK v0.32.0** 同步提供上述账户接口与 `CashInfo.RedemptionCash`
+
 ## 2026-11-23
 
 ### CLI v0.32.0
