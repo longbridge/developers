@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   OG_IMAGE,
   ORGANIZATION_ID,
+  apiReferenceJsonLd,
   breadcrumbListJsonLd,
   homeJsonLd,
   serializeJsonLd,
@@ -111,6 +112,75 @@ describe('techArticleJsonLd', () => {
     expect(ld).not.toHaveProperty('description')
     expect(ld).not.toHaveProperty('dateModified')
     expect(ld.inLanguage).toBe('zh-HK')
+  })
+})
+
+describe('apiReferenceJsonLd', () => {
+  const labels = { home: '主页', apiReference: 'API 参考' }
+
+  it('接口页：首页 › API 参考 › 接口名，最后一项指向本页；技术文章取页面标题和描述', () => {
+    const url = `${HOST}/zh-CN/docs/api/valuation`
+    const [crumbs, article] = apiReferenceJsonLd({
+      host: HOST,
+      locale: 'zh-CN',
+      url,
+      labels,
+      name: '估值指标',
+      headline: '估值指标 (GET /v1/quote/valuation)',
+      description: 'GET /v1/quote/valuation — 获取估值指标。',
+    })
+    expect(crumbs).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '主页', item: `${HOST}/zh-CN` },
+        { '@type': 'ListItem', position: 2, name: 'API 参考', item: `${HOST}/zh-CN/docs/api` },
+        { '@type': 'ListItem', position: 3, name: '估值指标', item: url },
+      ],
+    })
+    expect(article).toEqual(
+      techArticleJsonLd({
+        headline: '估值指标 (GET /v1/quote/valuation)',
+        description: 'GET /v1/quote/valuation — 获取估值指标。',
+        locale: 'zh-CN',
+        url,
+      }),
+    )
+    expect(article).not.toHaveProperty('dateModified')
+  })
+
+  it('英文接口页：首页是根路径，API 参考是 /docs/api', () => {
+    const [crumbs] = apiReferenceJsonLd({
+      host: HOST,
+      locale: 'en',
+      url: `${HOST}/docs/api/valuation`,
+      labels: { home: 'Home', apiReference: 'API Reference' },
+      name: 'Valuations',
+      headline: 'Valuations (GET /v1/quote/valuation)',
+    })
+    expect((crumbs as { itemListElement: { item: string }[] }).itemListElement.map((i) => i.item)).toEqual([
+      `${HOST}/`,
+      `${HOST}/docs/api`,
+      `${HOST}/docs/api/valuation`,
+    ])
+  })
+
+  it('总览页：首页 › API 参考（本页），两段都输出', () => {
+    const url = `${HOST}/zh-HK/docs/api`
+    const out = apiReferenceJsonLd({
+      host: HOST,
+      locale: 'zh-HK',
+      url,
+      labels: { home: '主頁', apiReference: 'API 參考' },
+      headline: 'API 參考',
+      description: 'Longbridge OpenAPI HTTP 接口參考',
+    })
+    expect(out.map((d) => d['@type'])).toEqual(['BreadcrumbList', 'TechArticle'])
+    expect((out[0] as { itemListElement: unknown[] }).itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: '主頁', item: `${HOST}/zh-HK` },
+      { '@type': 'ListItem', position: 2, name: 'API 參考', item: url },
+    ])
+    expect(out[1]).toMatchObject({ headline: 'API 參考', url, inLanguage: 'zh-HK' })
   })
 })
 

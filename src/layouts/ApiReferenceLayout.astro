@@ -1,18 +1,39 @@
 ---
 import BaseLayout from './BaseLayout.astro'
 import type { Locale } from '@longbridge/openapi-utils'
+import { t as translate } from '@longbridge/openapi-utils'
 import { ApiReference } from '@longbridge/openapi-api-reference'
 import '@longbridge/openapi-api-reference/src/api-reference.css'
+import { buildSeoLinks } from '@/lib/page-meta'
+import { getPublishedUrls } from '@/lib/published-urls'
+import { apiReferenceJsonLd } from '@/lib/structured-data'
 
 export interface Props {
   title: string
   description?: string
   locale?: Locale
   initialId?: string
+  /** 结构化数据的文章标题；不传时用 title（总览页）。接口页传不带「· API Reference」后缀的标题。 */
+  headline?: string
+  /** 接口页的接口名（和页面面包屑最后一项一致）；总览页不传。 */
+  name?: string
 }
 
-const { title, description = '', locale = 'en', initialId } = Astro.props
+const { title, description = '', locale = 'en', initialId, headline = title, name } = Astro.props
+
+// 结构化数据：面包屑「首页 › API 参考 › 接口名」和技术文章，见 lib/structured-data。
+const host = Astro.site!.origin
+const pageUrl = buildSeoLinks(Astro.url.pathname, host, await getPublishedUrls()).canonical
+const jsonLd = apiReferenceJsonLd({
+  host,
+  locale,
+  url: pageUrl,
+  labels: { home: translate(locale, 'breadcrumb.home'), apiReference: translate(locale, 'api.intro.title') },
+  name,
+  headline,
+  description,
+})
 ---
-<BaseLayout title={title} description={description} locale={locale} hideFooter>
+<BaseLayout title={title} description={description} locale={locale} hideFooter jsonLd={jsonLd}>
   <ApiReference client:load locale={locale} initialId={initialId} />
 </BaseLayout>

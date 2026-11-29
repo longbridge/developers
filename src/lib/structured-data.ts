@@ -98,6 +98,39 @@ export function techArticleJsonLd(input: TechArticleInput) {
   }
 }
 
+export interface ApiReferenceInput {
+  host: string
+  locale: string
+  /** 本页 canonical。 */
+  url: string
+  /** 面包屑前两项的文字，和页面面包屑同一套翻译（breadcrumb.home、api.intro.title）。 */
+  labels: { home: string; apiReference: string }
+  /** 接口页的接口名（页面面包屑最后一项）；总览页不传，面包屑到「API 参考」为止。 */
+  name?: string
+  /** 页面标题（不带「· API Reference」后缀）。 */
+  headline: string
+  description?: string
+}
+
+/**
+ * API 参考页（/docs/api 总览和 /docs/api/<id> 接口页）：面包屑「首页 › API 参考 › 接口名」和
+ * 技术文章。页面上的面包屑由客户端组件按接口所属分组显示（首页 / 分组 / 接口名），分组没有
+ * 独立网址，所以结构化数据里用有网址的「API 参考」总览页作中间层。接口页没有 git 更新时间，
+ * 不输出 dateModified。
+ */
+export function apiReferenceJsonLd(input: ApiReferenceInput) {
+  const { host, locale, url, labels, name, headline, description } = input
+  const prefix = locale === 'en' ? '' : `/${locale}`
+  const crumbs: Crumb[] = [
+    { text: labels.home, href: `${prefix}/` },
+    { text: labels.apiReference, href: `${prefix}/docs/api` },
+    ...(name ? [{ text: name }] : []),
+  ]
+  const breadcrumb = breadcrumbListJsonLd(crumbs, host, url)
+  const article = techArticleJsonLd({ headline, description, locale, url })
+  return breadcrumb ? [breadcrumb, article] : [article]
+}
+
 /**
  * 首页：WebSite（网站名用 <title> 里的品牌）和 Organization，各输出一段，用 @id 互相引用。
  * 分两段而不是一个 @graph，方便常见校验工具逐段识别类型。
