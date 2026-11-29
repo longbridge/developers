@@ -165,6 +165,22 @@ describe('apiReferenceJsonLd', () => {
     ])
   })
 
+  it('本站没有生成总览页（中国区）时，面包屑跳过「API 参考」：首页 › 接口名', () => {
+    const [crumbs] = apiReferenceJsonLd({
+      host: 'https://open.longbridge.cn',
+      locale: 'zh-CN',
+      url: 'https://open.longbridge.cn/zh-CN/docs/api/valuation',
+      labels,
+      name: '估值指标',
+      headline: '估值指标 (GET /v1/quote/valuation)',
+      hasOverview: false,
+    })
+    expect((crumbs as { itemListElement: { name: string }[] }).itemListElement.map((i) => i.name)).toEqual([
+      '主页',
+      '估值指标',
+    ])
+  })
+
   it('总览页：首页 › API 参考（本页），两段都输出', () => {
     const url = `${HOST}/zh-HK/docs/api`
     const out = apiReferenceJsonLd({

@@ -107,6 +107,8 @@ export interface ApiReferenceInput {
   labels: { home: string; apiReference: string }
   /** 接口页的接口名（页面面包屑最后一项）；总览页不传，面包屑到「API 参考」为止。 */
   name?: string
+  /** 本站有没有生成 /docs/api 总览页。中国区站点只生成接口页、不生成总览页，这时面包屑跳过「API 参考」。 */
+  hasOverview?: boolean
   /** 页面标题（不带「· API Reference」后缀）。 */
   headline: string
   description?: string
@@ -119,11 +121,12 @@ export interface ApiReferenceInput {
  * 不输出 dateModified。
  */
 export function apiReferenceJsonLd(input: ApiReferenceInput) {
-  const { host, locale, url, labels, name, headline, description } = input
+  const { host, locale, url, labels, name, headline, description, hasOverview = true } = input
   const prefix = locale === 'en' ? '' : `/${locale}`
   const crumbs: Crumb[] = [
     { text: labels.home, href: `${prefix}/` },
-    { text: labels.apiReference, href: `${prefix}/docs/api` },
+    // 没有网址的中间项由 breadcrumbListJsonLd 跳过。
+    { text: labels.apiReference, href: hasOverview ? `${prefix}/docs/api` : undefined },
     ...(name ? [{ text: name }] : []),
   ]
   const breadcrumb = breadcrumbListJsonLd(crumbs, host, url)
