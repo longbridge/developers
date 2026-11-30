@@ -7,7 +7,7 @@ sidebar_icon: newspaper
 
 # Release Notes
 
-### Unreleased
+### [v0.33.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.33.0)
 
 - **New account commands for Hong Kong (AP) accounts** — [`edda list`](/docs/cli/account/edda#edda-list) and [`edda status`](/docs/cli/account/edda#edda-status) for eDDA authorizations, [`stock-transfer in`](/docs/cli/account/stock-transfer#stock-transfer-in) / [`stock-transfer out`](/docs/cli/account/stock-transfer#stock-transfer-out) for stock transfer applications, [`reward list`](/docs/cli/account/reward#reward-list) for activity reward records, and [`coupon list`](/docs/cli/account/coupon#coupon-list) / [`coupon orders`](/docs/cli/account/coupon#coupon-orders) for coupon cards and the orders they were applied to. A US account gets an error saying the command is not available in the US data center
 - **[`bank-cards`](/docs/cli/account/bank-cards), [`deposits`](/docs/cli/account/deposits) and [`withdrawals`](/docs/cli/account/withdrawals)** — `bank-cards` now shows each card's review state and authorizations; `deposits` and `withdrawals` gain `--start` / `--end` and accept `--size` as an alias of `--count`
@@ -21,6 +21,8 @@ sidebar_icon: newspaper
   - `--count` is capped at 50 records per page (20 for `deposits`)
   - `bank-cards`, `deposits` and `withdrawals` now fail for accounts in the US data center with an error saying the command is not available there and should not be retried
   - `deposits --states` now validates the codes `0`–`5` locally and rejects anything else before sending a request (numeric codes were already the input)
+- **Fix: `finance-calendar --end` is honoured** — date groups after `--end` are no longer listed
+- **SDK moved to 5.6** — which brings the account APIs behind the commands above
 
 ### [v0.32.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.32.0)
 

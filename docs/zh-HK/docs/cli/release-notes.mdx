@@ -7,7 +7,7 @@ sidebar_icon: newspaper
 
 # Release Notes
 
-### Unreleased
+### [v0.33.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.33.0)
 
 - **新增香港（AP）賬戶的賬戶類命令** — [`edda list`](/zh-HK/docs/cli/account/edda#edda-list) 與 [`edda status`](/zh-HK/docs/cli/account/edda#edda-status) 查看 eDDA 授權，[`stock-transfer in`](/zh-HK/docs/cli/account/stock-transfer#stock-transfer-in) / [`stock-transfer out`](/zh-HK/docs/cli/account/stock-transfer#stock-transfer-out) 查看股票轉入 / 轉出申請，[`reward list`](/zh-HK/docs/cli/account/reward#reward-list) 查看活動獎勵記錄，[`coupon list`](/zh-HK/docs/cli/account/coupon#coupon-list) / [`coupon orders`](/zh-HK/docs/cli/account/coupon#coupon-orders) 查看卡券及其關聯訂單。美國賬戶執行時會返回錯誤，提示該命令在美國數據中心不可用
 - **[`bank-cards`](/zh-HK/docs/cli/account/bank-cards)、[`deposits`](/zh-HK/docs/cli/account/deposits)、[`withdrawals`](/zh-HK/docs/cli/account/withdrawals)** — `bank-cards` 現在展示每張卡的審核狀態及授權；`deposits` 與 `withdrawals` 新增 `--start` / `--end`，並接受 `--size` 作為 `--count` 的別名
@@ -21,6 +21,8 @@ sidebar_icon: newspaper
   - `--count` 每頁上限為 50 條（`deposits` 為 20 條）
   - `bank-cards`、`deposits` 與 `withdrawals` 對美國數據中心的賬戶現在會直接報錯，提示該命令在美國數據中心不可用、無需重試
   - `deposits --states` 現在會在本地校驗狀態碼 `0`–`5`，其他取值在發出請求前即報錯（此前輸入已是數字狀態碼）
+- **修復：`finance-calendar --end` 生效** — 不再列出 `--end` 之後的日期分組
+- **SDK 升級到 5.6** — 隨之帶來上述命令所用的賬戶接口
 
 ### [v0.32.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.32.0)
 

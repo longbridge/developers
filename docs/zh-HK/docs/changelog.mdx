@@ -7,6 +7,39 @@ sidebar_icon: newspaper
 description: 'Longbridge OpenAPI、CLI、MCP 與 SDK 的更新日誌，按時間倒序列出新增命令、接口、MCP 工具及其他變更。'
 ---
 
+## 2026-11-30
+
+### CLI v0.33.0
+
+- **新增香港（AP）賬戶的賬戶類命令** — [`edda`](/zh-HK/docs/cli/account/edda)、[`stock-transfer`](/zh-HK/docs/cli/account/stock-transfer)、[`reward`](/zh-HK/docs/cli/account/reward) 和 [`coupon`](/zh-HK/docs/cli/account/coupon)：查看 eDDA 授權、轉股申請、活動獎勵、卡券及卡券使用過的訂單，輸出與 MCP 賬戶工具一致
+- **`bank-cards`、`deposits` 和 `withdrawals`** — `bank-cards` 顯示每張卡的審核與授權狀態；`deposits` 和 `withdrawals` 新增 `--start` / `--end`。**三個命令的 JSON 輸出都有變化**，詳見 [CLI 更新日誌](/zh-HK/docs/cli/release-notes)
+- **修復：`finance-calendar --end` 生效** — 不再列出 `--end` 之後的日期分組
+- **SDK 升級到 5.6**
+
+### SDK v5.6.1
+
+- **重新發佈 5.6.0** — 5.6.0 未能發佈到 PyPI 和 Maven Central，5.6.1 沒有代碼改動。Java 包將於 2026-12-01 之後發佈到 Maven Central
+- **AP 賬戶的資金與權益記錄** — `AssetContext` 新增唯讀接口，查詢 token 所屬賬戶的資金往來、活動獎勵和卡券，六種語言均可用：`bank_cards()`（綁定的銀行卡，含驗證、見證與綁定狀態，以及 eDDA / 銀證 / FPS 授權）、`edda_applications(card_id, currency)`、`stock_transfers_in()` / `stock_transfers_out()`、`reward_records()`、`coupons()`、`coupon_orders(card_id, type)`、`deposits()` 與 `withdrawals()`。需要 `account.read` 權限，僅限 AP（香港）賬戶：US 賬戶的會話在發出請求前即返回地區錯誤
+  - 狀態碼為帶類型的枚舉，同時保留服務端的原始代碼（`<字段>_raw`），SDK 尚未收錄的新代碼不會丟失
+  - `coupons()` 為每種卡券的專屬條款建模（佣金、行情、股票、平台費、新股、利息、加密貨幣、AI 權益等），代碼含義以長橋 App 的解讀為準
+  - `deposits()` 與 `withdrawals()` 新增日期篩選並返回 `has_more`。`deposits()` 每頁最多請求 20 條，因為頁大小超過 20 時入金列表只返回 10 條
+  - 不收錄持有人姓名、通訊地址、證件與憑證圖片以及兌換密鑰；賬號按服務端返回原樣提供
+- **`CashInfo.redemption_cash`** — [賬戶餘額](/zh-HK/docs/trade/asset/account)接口為每個幣種返回的可贖回現金，此前被 SDK 丟棄
+- **[業務分部](/zh-HK/docs/fundamental/fundamental/business-segments)返回完整數據** — `business_segments()` 新增財報期標籤與起止日期、同比變化、各分部的絕對金額 `value` 與穩定標識 `id`，以及地區分佈 `regionals`
+- **修復：網格與多腿下單接受帶前導零的港股代碼** — 5.5.0 僅在交易與資產接口中把 `00700.HK` 規範化為 `700.HK`，現在網格與多腿下單同樣處理
+- **修復：無效的基金篩選條件會報錯而不再被忽略（C / C++ / Java）** — `FundContext.funds` 此前會丟掉不是合法 JSON 的 `filter`，返回未經篩選的全部基金；現在返回錯誤，與 Node.js、Python 一致
+- **Go SDK v0.32.0** 同步提供上述賬戶接口與 `CashInfo.RedemptionCash`
+
+## 2026-11-27
+
+### MCP v0.18.0
+
+- **所有動用資金的操作都需要確認** — 包括下單、多腿訂單、網格策略、基金訂單、定投計劃和價格提醒。支援 MCP 表單輸入的客戶端會彈出確認表單，其他客戶端先返回預覽和 `confirmation_code`。定投、價格提醒和多腿訂單此前第一次調用就會執行
+- **新增香港（AP）賬戶的賬戶工具** — 銀行卡、eDDA、轉股、獎勵、卡券及卡券使用過的訂單；`deposits` 和 `withdrawals` 新增日期篩選和狀態標籤
+- **通過 MCP 提供 Agent Skills**，確認後的訂單以 MCP 任務跟蹤
+- **修復：`deposits` 只返回 10 條** — 每頁最多 20 條
+- 完整內容見 [MCP 更新日誌](/zh-HK/docs/mcp/release-notes)
+
 ## 2026-11-23
 
 ### CLI v0.32.0
@@ -17,6 +50,11 @@ description: 'Longbridge OpenAPI、CLI、MCP 與 SDK 的更新日誌，按時間
 - **修復：令牌在另一台機器上加密時會明確説明** — 宿主機被頻繁替換時 (例如雲主機重建),家目錄還在但機器身份變了，已保存的令牌無法解密，此前每條命令都只報一個看不懂的錯誤，現在會説明原因和處理辦法
 - **修復：`longbridge ai` 登錄後開啓新對話** — 服務端在創建會話時就固定了該會話可調用的工具，所以在登錄前的會話裏繼續問持倉，仍會回答沒有連接賬戶工具
 - **SDK 升級到 5.5.0** — 隨之帶來 `history_orders()` 返回全部分頁、交易與資產接口接受帶前導零的港股代碼 (`00700.HK`),以及兩項 OAuth 回調安全修復
+
+### MCP v0.17.1
+
+- **修復：`finance_calendar`** 去掉 `start`..`end` 範圍外的日期，並保留每個日期的事件總數
+- **修復：`ipo`** 一個市場查詢失敗時，仍返回另一個市場的結果
 
 ### MCP v0.17.0
 
