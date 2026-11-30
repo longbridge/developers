@@ -20,11 +20,6 @@ description: 'Longbridge MCP 服務每個版本的變化：新工具、問題修
 - **修復：未知狀態碼**：銀行卡和 eDDA 工具遇到沒有標籤的狀態碼時保留原始數值，不再丟棄
 - **行為變化**：本版本之前生成的確認碼不再有效，請重新調用工具獲取新的預覽；`tasks/cancel` 會被拒絕，撤單請使用 `cancel_order`
 
-### [v0.17.1](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.17.1)
-
-- **修復 `finance_calendar`**：去掉 `start`..`end` 之外的日期，保留每日數量
-- **修復 `ipo`**：一個市場失敗時仍返回另一個市場；整理 `ipo_detail` 的輸出
-
 ### [v0.17.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.17.0)
 
 - **新增 `risk_assessment` 工具**：返回賬户的風險等級、分數、評估日期、專業投資者狀態和可交易的策略風險等級

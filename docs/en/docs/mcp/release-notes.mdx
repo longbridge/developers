@@ -20,11 +20,6 @@ description: 'What changed in each Longbridge MCP server release: new tools, fix
 - **Fix: unknown status codes** — the bank card and eDDA tools keep a code that has no label as its raw value instead of dropping it
 - **Behaviour change** — confirmation codes issued before this release no longer work, so call the tool again for a new preview; `tasks/cancel` is refused, use `cancel_order`
 
-### [v0.17.1](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.17.1)
-
-- **Fix: `finance_calendar`** drops dates outside `start`..`end` and keeps the per-date count
-- **Fix: `ipo`** returns the other market when one market fails; `ipo_detail` output is cleaned up
-
 ### [v0.17.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.17.0)
 
 - **New `risk_assessment` tool** — returns the account's risk level, score, assessment date, professional investor status and the strategy risk levels it may trade
