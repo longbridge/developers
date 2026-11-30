@@ -8,11 +8,17 @@ description: 'Longbridge MCP 服务每个版本的变化：新工具、问题修
 
 # 更新日志
 
-### 下一版本
+### [v0.18.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.18.0)
 
-- **通过 MCP 提供 Agent Skills**：支持 MCP skills 扩展的客户端（例如 Claude）可以直接从 `mcp.longbridge.com` 加载 [Longbridge skills](https://github.com/longbridge/skills)，无需安装，随服务端更新
-- **下单由用户本人确认，不再依赖模型**：客户端支持 MCP `2026-07-28` 和表单输入时，`submit_order`、`replace_order`、`cancel_order` 会弹出确认表单，只有你在表单里确认才会下单；拒绝或关闭表单不会下单，改单会重新弹出表单。其他客户端继续使用两步确认码。网格和基金订单仍使用确认码
+- **所有动用资金的操作都需要确认**：包括下单、多腿订单、网格策略、基金订单、定投计划和价格提醒。客户端支持 MCP `2026-07-28` 和表单输入时，会弹出确认表单，你确认后才会执行；其他客户端先返回预览和 `confirmation_code`，确认码 10–20 分钟后过期。定投、价格提醒和多腿订单此前第一次调用就会执行，现在改为两步
+- **订单以 MCP 任务跟踪**：确认后的 `submit_order` 返回一个任务，持续跟踪订单直到成交、被拒、过期或撤单
+- **通过 MCP 提供 Agent Skills**：支持 MCP skills 扩展的客户端（例如 Claude）可以直接从服务端加载 [Longbridge skills](https://github.com/longbridge/skills)，无需安装；会写入的 skills 在只读端点上不提供。Claude Team 和 Enterprise 套餐需要管理员先开启 MCP skills
+- **新增香港（AP）账户的账户工具**：`bank_cards`、`edda_authorizations`、`edda_status`、`stock_transfers_in`、`stock_transfers_out`、`reward_records`、`coupons` 和 `coupon_orders`。`deposits` 和 `withdrawals` 新增日期筛选、状态标签、申请金额与到账金额、手续费，以及 `Pending` / `Finished` / `Failed` 三种 `status`
 - **支持 MCP `2026-07-28` 协议**：支持 `server/discover`，不需要 initialize 握手；使用旧版本协议的客户端不受影响
+- **模拟交易**：开启模拟交易时，动用资金的工具会拒绝实盘 token
+- **修复：`deposits` 只返回 10 条**：每页最多 20 条；超过 20 时上游只返回 10 条，剩下的记录看起来就像不存在
+- **修复：未知状态码**：银行卡和 eDDA 工具遇到没有标签的状态码时保留原始数值，不再丢弃
+- **行为变化**：本版本之前生成的确认码不再有效，请重新调用工具获取新的预览；`tasks/cancel` 会被拒绝，撤单请使用 `cancel_order`
 
 ### [v0.17.1](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.17.1)
 

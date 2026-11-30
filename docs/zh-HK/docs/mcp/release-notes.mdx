@@ -8,11 +8,17 @@ description: 'Longbridge MCP 服務每個版本的變化：新工具、問題修
 
 # 更新日誌
 
-### 下一版本
+### [v0.18.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.18.0)
 
-- **通過 MCP 提供 Agent Skills**：支持 MCP skills 擴展的客户端（例如 Claude）可以直接從 `mcp.longbridge.com` 加載 [Longbridge skills](https://github.com/longbridge/skills)，無需安裝，隨服務端更新
-- **下單由用户本人確認，不再依賴模型**：客户端支持 MCP `2026-07-28` 和表單輸入時，`submit_order`、`replace_order`、`cancel_order` 會彈出確認表單，只有你在表單裏確認才會下單；拒絕或關閉表單不會下單，改單會重新彈出表單。其他客户端繼續使用兩步確認碼。網格和基金訂單仍使用確認碼
-- **支持 MCP `2026-07-28` 協議**：支持 `server/discover`，不需要 initialize 握手；使用舊版本協議的客户端不受影響
+- **所有動用資金的操作都需要確認**：包括下單、多腿訂單、網格策略、基金訂單、定投計劃和價格提醒。客戶端支援 MCP `2026-07-28` 和表單輸入時，會彈出確認表單，你確認後才會執行；其他客戶端先返回預覽和 `confirmation_code`，確認碼 10–20 分鐘後過期。定投、價格提醒和多腿訂單此前第一次調用就會執行，現在改為兩步
+- **訂單以 MCP 任務跟蹤**：確認後的 `submit_order` 返回一個任務，持續跟蹤訂單直到成交、被拒、過期或撤單
+- **通過 MCP 提供 Agent Skills**：支援 MCP skills 擴展的客戶端（例如 Claude）可以直接從服務端加載 [Longbridge skills](https://github.com/longbridge/skills)，無需安裝；會寫入的 skills 在唯讀端點上不提供。Claude Team 和 Enterprise 套餐需要管理員先開啟 MCP skills
+- **新增香港（AP）賬戶的賬戶工具**：`bank_cards`、`edda_authorizations`、`edda_status`、`stock_transfers_in`、`stock_transfers_out`、`reward_records`、`coupons` 和 `coupon_orders`。`deposits` 和 `withdrawals` 新增日期篩選、狀態標籤、申請金額與到賬金額、手續費，以及 `Pending` / `Finished` / `Failed` 三種 `status`
+- **支援 MCP `2026-07-28` 協議**：支援 `server/discover`，不需要 initialize 握手；使用舊版本協議的客戶端不受影響
+- **模擬交易**：開啟模擬交易時，動用資金的工具會拒絕實盤 token
+- **修復：`deposits` 只返回 10 條**：每頁最多 20 條；超過 20 時上游只返回 10 條，剩下的記錄看起來就像不存在
+- **修復：未知狀態碼**：銀行卡和 eDDA 工具遇到沒有標籤的狀態碼時保留原始數值，不再丟棄
+- **行為變化**：本版本之前生成的確認碼不再有效，請重新調用工具獲取新的預覽；`tasks/cancel` 會被拒絕，撤單請使用 `cancel_order`
 
 ### [v0.17.1](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.17.1)
 
