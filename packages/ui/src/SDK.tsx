@@ -13,7 +13,7 @@ export function SDK({ description, children }: SDKProps) {
     >
       <div className="flex flex-col md:flex-row max-w-4xl items-center gap-6 justify-between text-center md:text-left mx-auto px-6 md:px-0 py-10">
         <div className="gap-4">
-          <p className="font-bold text-2xl text-[color:var(--lbus-c-text)]">SDK</p>
+          <h1 className="font-bold text-2xl text-[color:var(--lbus-c-text)]">SDK</h1>
           {description && (
             <p className="text-lg text-[color:var(--lb-fg-2)]">{description}</p>
           )}
