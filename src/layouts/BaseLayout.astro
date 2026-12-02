@@ -34,7 +34,6 @@ const apiProxyDefault = JSON.stringify(process.env.VITE_PORTAL_GATEWAY_BASE_URL)
 // Resolve window.__API_PROXY_URL__ from the app_id cookie (US tenants) before
 // the login bridge loads; must be an inline sync script in <head>.
 const apiProxyBootstrap = `(function(){var d=document;function c(n){var m=('; '+d.cookie).split('; '+n+'=');return m.length===2?decodeURIComponent(m.pop().split(';').shift()):undefined;}var a=c('app_id')||c('x-original-app-id');var US={longbridge_us:'https://mr.longbridge.com',longbridge_us_uat:'https://mr.longbridge-staging.com'};window.__API_PROXY_URL__=(a&&US[a])||${apiProxyDefault};})();`
-const gtagInit = `window.dataLayer = window.dataLayer||[];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'G-P81Y8BDYYS');`
 
 // Per-page SEO head: canonical + hreflang (en / zh-Hans / zh-Hant / x-default)
 // + text/markdown discovery alternate + og/twitter. 推导规则见 lib/page-meta。
@@ -118,9 +117,6 @@ const ogImage = OG_IMAGE
     <meta name="twitter:site" content="https://open.longbridge.com" />
     <meta name="robots" content="index,follow" />
     <meta name="googlebot" content="index,follow" />
-    {/* Google Analytics */}
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-P81Y8BDYYS"></script>
-    <script is:inline set:html={gtagInit} />
     {/* Env proxy consumed by One-Tap + sensors */}
     <script is:inline set:html={`window.__LB_PROXY__ = ${JSON.stringify(oneTapProxy)};`} />
     {/* 神策 sensors SDK */}
