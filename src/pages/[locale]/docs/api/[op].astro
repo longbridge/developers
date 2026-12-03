@@ -9,18 +9,20 @@ export function getStaticPaths() {
   return (['zh-CN', 'zh-HK'] as const).flatMap((locale) =>
     apiPageMeta(rawYaml, locale).map((m) => ({
       params: { locale, op: m.id },
-      props: { title: m.title, description: m.description },
+      props: { title: m.title, description: m.description, name: m.name },
     }))
   )
 }
 
-const { title, description } = Astro.props as { title: string; description: string }
+const { title, description, name } = Astro.props as { title: string; description: string; name: string }
 const locale = Astro.params.locale as Locale
 ---
 
 <ApiReferenceLayout
   title={`${title} · API Reference`}
   description={description}
+  headline={title}
+  name={name}
   locale={locale}
   initialId={Astro.params.op}
 />

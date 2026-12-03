@@ -37,4 +37,20 @@ describe('apiPageMeta', () => {
     expect(en.get('top_movers')!.title).toBe(`Top Movers (${topMovers.method} ${topMovers.path})`)
     expect(en.get('ws-intraday')!.title).toBe(`Intraday (WebSocket cmd ${ws.get('ws-intraday')!.cmd})`)
   })
+
+  it('样例：接口名和页面面包屑、H1 一致（GET 去掉读取类动词，WS 用命令名）', () => {
+    const name = (locale: (typeof LOCALES)[number], id: string) =>
+      apiPageMeta(raw, locale).find((m) => m.id === id)!.name
+    expect(name('en', 'valuation')).toBe('Valuations')
+    expect(name('zh-CN', 'valuation')).toBe('估值指标')
+    expect(name('zh-HK', 'valuation')).toBe('估值指標')
+    expect(name('en', 'signals')).toBe('Signals')
+    expect(name('zh-CN', 'signals')).toBe('策略信号')
+    expect(name('en', 'ws-intraday')).toBe('Intraday')
+    expect(name('zh-CN', 'ws-intraday')).toBe('分时')
+  })
+
+  it.each(LOCALES)('%s：每页都有非空接口名', (locale) => {
+    for (const m of apiPageMeta(raw, locale)) expect(m.name.trim().length, m.id).toBeGreaterThan(0)
+  })
 })

@@ -9,16 +9,18 @@ import rawYaml from '../../../../openapi.yaml?raw'
 export function getStaticPaths() {
   return apiPageMeta(rawYaml, 'en').map((m) => ({
     params: { op: m.id },
-    props: { title: m.title, description: m.description },
+    props: { title: m.title, description: m.description, name: m.name },
   }))
 }
 
-const { title, description } = Astro.props as { title: string; description: string }
+const { title, description, name } = Astro.props as { title: string; description: string; name: string }
 ---
 
 <ApiReferenceLayout
   title={`${title} · API Reference`}
   description={description}
+  headline={title}
+  name={name}
   locale="en"
   initialId={Astro.params.op}
 />

@@ -7,6 +7,7 @@
 import type { Locale } from '@longbridge/openapi-utils'
 import { load } from 'js-yaml'
 import { parseSpec, pickLocale, buildResponseExample, type EndpointItem, type WsCommandItem, type XParameter } from './openapi-loader'
+import { stripLeadingVerb } from './endpoint-name'
 import rawQuotePermissions from '../../../quote-permissions.yaml?raw'
 
 // ── Quote-permission callout (mirrors the <QuotePermission> MDX component) ─────
@@ -225,9 +226,17 @@ function wsCommandLabel(c: WsCommandItem): string {
 /** 每个 API 单页（REST 接口与 WS 命令）的本地化标题与描述，给 /docs/api/<id> 静态页用。
  *  API 单页和同一接口的分类文档页（如 /docs/market/top-movers）标题、首段描述相同，搜索引擎会当成重复页只收一份。
  *  这里给标题和描述都带上接口方法和路径（WebSocket 命令带 cmd 编号），和文档页区分开。 */
-export function apiPageMeta(rawYaml: string, locale: Locale): Array<{ id: string; title: string; description: string }> {
+export interface ApiPageMeta {
+  id: string
+  title: string
+  description: string
+  /** 页面面包屑最后一项和 H1 显示的接口名（和 ApiReference.tsx 同一套规则），给结构化数据面包屑用。 */
+  name: string
+}
+
+export function apiPageMeta(rawYaml: string, locale: Locale): ApiPageMeta[] {
   const { groups } = parseSpec(rawYaml)
-  const out: Array<{ id: string; title: string; description: string }> = []
+  const out: ApiPageMeta[] = []
   const seen = new Set<string>()
   for (const g of groups) {
     for (const ep of [...g.endpoints, ...g.subgroups.flatMap((sg) => sg.endpoints)]) {
@@ -235,9 +244,11 @@ export function apiPageMeta(rawYaml: string, locale: Locale): Array<{ id: string
       if (seen.has(op.operationId)) continue
       seen.add(op.operationId)
       const label = endpointLabel(ep.method, ep.path)
+      const summary = pickLocale(op.summary, op['x-summary-zh'], op['x-summary-zh-hk'], locale)
       out.push({
         id: op.operationId,
-        title: `${pickLocale(op.summary, op['x-summary-zh'], op['x-summary-zh-hk'], locale)} (${label})`,
+        title: `${summary} (${label})`,
+        name: stripLeadingVerb(summary, ep.method),
         description: metaDescription(
           pickLocale(op.description, op['x-description-zh'], op['x-description-zh-hk'], locale),
           label
@@ -247,9 +258,11 @@ export function apiPageMeta(rawYaml: string, locale: Locale): Array<{ id: string
   }
   for (const c of allWsCommands(rawYaml)) {
     const label = wsCommandLabel(c)
+    const cmdName = pickLocale(c.name, c.nameZh, c.nameZhHk, locale)
     out.push({
       id: c.id,
-      title: `${pickLocale(c.name, c.nameZh, c.nameZhHk, locale)} (${label})`,
+      title: `${cmdName} (${label})`,
+      name: cmdName,
       description: metaDescription(pickLocale(c.description, c.descriptionZh, c.descriptionZhHk, locale), label),
     })
   }
