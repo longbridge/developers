@@ -27526,14 +27526,21 @@ paths:
   /v1/quote/industry-valuation-distribution:
     get:
       operationId: industry_valuation_dist
+      deprecated: true
       summary: Industry Valuation Distribution
       x-summary-zh: 行业估值分布
       x-summary-zh-hk: 行業估值分佈
       description: |
+        Deprecated. This endpoint is being taken offline and will be removed from the SDKs in the next major version.
+
         Get the valuation distribution histogram for the symbol's industry.
       x-description-zh: |
+        已弃用。该接口即将下线，将在 SDK 下一个大版本中移除。
+
         获取该证券所在行业的估值分布直方图。
       x-description-zh-hk: |
+        已棄用。該接口即將下線，將在 SDK 下一個大版本中移除。
+
         獲取該證券所在行業的估值分佈直方圖。
       x-subgroup: Fundamentals
       x-subgroup-zh: 基本面数据
