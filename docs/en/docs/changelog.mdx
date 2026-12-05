@@ -7,6 +7,32 @@ sidebar_icon: newspaper
 description: 'Release notes for Longbridge OpenAPI, CLI, MCP and SDKs, newest first: new commands, API endpoints, MCP tools and other changes.'
 ---
 
+## 2026-12-05
+
+### CLI v0.34.0
+
+- **`signals` and `signal` are not available for Longbridge Hong Kong accounts** — they fail before any request is sent. Other accounts and `facts` are unaffected
+- **`industry-valuation dist` is removed** — the industry valuation distribution API is being taken offline. `industry-valuation <SYMBOL>` (the peer comparison) is unchanged; for a stock's percentile rank use [`valuation-rank`](/docs/cli/fundamentals/valuation-rank)
+- **SDK moved to 5.7**
+- See the [CLI release notes](/docs/cli/release-notes) for the full list
+
+### MCP v0.19.0
+
+- **`signals` and `signal_detail` are hidden from Longbridge Hong Kong accounts** — they are left out of the tool list, and a direct call is refused
+- **`industry_valuation_dist` is removed** — `industry_valuation` is unaffected
+- **`finance_calendar` is faster**, and one call covers at most 31 days
+- **Fix: an index symbol is no longer reported as an argument error** when the data does not exist for indices
+- See the [MCP release notes](/docs/mcp/release-notes) for the full list
+
+### SDK v5.7.0
+
+- **The signal APIs are not available for Longbridge Hong Kong accounts** — `signals()` and `signal()` return an error without sending the request. Other accounts are unaffected
+- **`BankCard.bind_fail_reason`**, and `agree_at` / `refuse_at` / `cancel_at` on `StockTransferIn`
+- **`industry_valuation_dist()` is deprecated** — the API is being taken offline, and the method will be removed in the next major version
+- **Fix: `stock_transfers_in()` / `stock_transfers_out()` without a state filter list every state** — previously only submitted applications came back
+- **Fix: token-only OAuth clients no longer send an empty `X-Api-Key`**, which the gateway rejected for partner tokens
+- **Go SDK v0.33.0** ships the same signal restriction, deprecation and stock transfer fix
+
 ## 2026-11-30
 
 ### CLI v0.33.0

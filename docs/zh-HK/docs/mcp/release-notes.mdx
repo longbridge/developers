@@ -8,6 +8,15 @@ description: 'Longbridge MCP 服務每個版本的變化：新工具、問題修
 
 # 更新日誌
 
+### [v0.19.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.19.0)
+
+- **長橋香港賬戶不再提供 `signals` 和 `signal_detail`**：賬戶渠道為 `lb`、`lb_hk` 或未指明渠道的 token，`tools/list` 中不再出現這兩個工具，直接調用會在請求上游之前被拒絕，返回 `error_code: account_channel_restricted`、`recoverable: none`。其他賬戶和 `security_facts` 不受影響
+- **移除 `industry_valuation_dist`**：行業估值分佈接口即將下線；`industry_valuation`（同業對比）不受影響
+- **`finance_calendar` 更快**：時間窗口內的每一天並行獲取（默認一週從約 6 秒降到 2 秒）。單次調用最多覆蓋 31 天，超過時返回前 31 天並在 `partial_reason` 中說明
+- **修復：指數代碼不再被當作參數錯誤**：某些數據本來就不支援指數時（例如 `HSI.HK` 的 `trade_stats`），工具會說明這一點並返回 `recoverable: none`，不再讓模型修改代碼重試
+- **`coupons` 輸出變化**：int64 字段輸出為數字，小數輸出為文本，枚舉輸出為服務端的代碼。其他賬戶工具的輸出不變
+- **SDK 升級到 5.7.0**
+
 ### [v0.18.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.18.0)
 
 - **所有動用資金的操作都需要確認**：包括下單、多腿訂單、網格策略、基金訂單、定投計劃和價格提醒。客戶端支援 MCP `2026-07-28` 和表單輸入時，會彈出確認表單，你確認後才會執行；其他客戶端先返回預覽和 `confirmation_code`，確認碼 10–20 分鐘後過期。定投、價格提醒和多腿訂單此前第一次調用就會執行，現在改為兩步

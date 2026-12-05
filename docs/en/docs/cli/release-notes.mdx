@@ -7,6 +7,13 @@ sidebar_icon: newspaper
 
 # Release Notes
 
+### [v0.34.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.34.0)
+
+- **`signals` and `signal` are not available for Longbridge Hong Kong accounts** — a token whose account channel is `lb` or `lb_hk`, names none, or cannot be decoded. They fail before any request is sent, and `serve`'s raw API calls to `/v1/signals` are refused too. Other accounts (SG, US, paper trading) and `facts` are unaffected
+- **`industry-valuation dist` is removed** — the industry valuation distribution API is being taken offline. [`industry-valuation <SYMBOL>`](/docs/cli/fundamentals/industry-valuation) is unchanged; for a stock's percentile rank use [`valuation-rank`](/docs/cli/fundamentals/valuation-rank)
+- **US API-key tokens send their real account channel** on IPO and account requests, instead of the `lb` fallback
+- **SDK moved to 5.7**
+
 ### [v0.33.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.33.0)
 
 - **New account commands for Hong Kong (AP) accounts** — [`edda list`](/docs/cli/account/edda#edda-list) and [`edda status`](/docs/cli/account/edda#edda-status) for eDDA authorizations, [`stock-transfer in`](/docs/cli/account/stock-transfer#stock-transfer-in) / [`stock-transfer out`](/docs/cli/account/stock-transfer#stock-transfer-out) for stock transfer applications, [`reward list`](/docs/cli/account/reward#reward-list) for activity reward records, and [`coupon list`](/docs/cli/account/coupon#coupon-list) / [`coupon orders`](/docs/cli/account/coupon#coupon-orders) for coupon cards and the orders they were applied to. A US account gets an error saying the command is not available in the US data center
