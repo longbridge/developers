@@ -8,6 +8,15 @@ description: 'Longbridge MCP 服务每个版本的变化：新工具、问题修
 
 # 更新日志
 
+### [v0.19.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.19.0)
+
+- **长桥香港账户不再提供 `signals` 和 `signal_detail`**：账户渠道为 `lb`、`lb_hk` 或未指明渠道的 token，`tools/list` 中不再出现这两个工具，直接调用会在请求上游之前被拒绝，返回 `error_code: account_channel_restricted`、`recoverable: none`。其他账户和 `security_facts` 不受影响
+- **移除 `industry_valuation_dist`**：行业估值分布接口即将下线；`industry_valuation`（同业对比）不受影响
+- **`finance_calendar` 更快**：时间窗口内的每一天并行获取（默认一周从约 6 秒降到 2 秒）。单次调用最多覆盖 31 天，超过时返回前 31 天并在 `partial_reason` 中说明
+- **修复：指数代码不再被当作参数错误**：某些数据本来就不支持指数时（例如 `HSI.HK` 的 `trade_stats`），工具会说明这一点并返回 `recoverable: none`，不再让模型修改代码重试
+- **`coupons` 输出变化**：int64 字段输出为数字，小数输出为文本，枚举输出为服务端的代码。其他账户工具的输出不变
+- **SDK 升级到 5.7.0**
+
 ### [v0.18.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.18.0)
 
 - **所有动用资金的操作都需要确认**：包括下单、多腿订单、网格策略、基金订单、定投计划和价格提醒。客户端支持 MCP `2026-07-28` 和表单输入时，会弹出确认表单，你确认后才会执行；其他客户端先返回预览和 `confirmation_code`，确认码 10–20 分钟后过期。定投、价格提醒和多腿订单此前第一次调用就会执行，现在改为两步
