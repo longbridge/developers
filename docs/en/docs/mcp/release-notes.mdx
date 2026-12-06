@@ -8,6 +8,15 @@ description: 'What changed in each Longbridge MCP server release: new tools, fix
 
 # Release Notes
 
+### [v0.19.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.19.0)
+
+- **`signals` and `signal_detail` are hidden from Longbridge Hong Kong accounts** — a token whose account channel is `lb` or `lb_hk`, or that names none. They are left out of `tools/list`, and a direct call is refused before any upstream request with `error_code: account_channel_restricted` and `recoverable: none`. Other accounts and `security_facts` are unaffected
+- **`industry_valuation_dist` is removed** — the industry valuation distribution API is being taken offline; `industry_valuation` (the peer comparison) is unaffected
+- **`finance_calendar` is faster** — the days of the window are fetched side by side (the default week went from about 6 s to 2 s). One call covers at most 31 days; a longer window returns its first 31 days with `partial_reason`
+- **Fix: an index symbol is no longer reported as an argument error** — when the data does not exist for indices (for example `trade_stats` for `HSI.HK`), the tool says so with `recoverable: none` instead of asking the model to fix the symbol
+- **`coupons` output** — int64 fields come out as numbers, decimals as text and enums as the server's codes. The other account tools are unchanged
+- **SDK 5.7.0**
+
 ### [v0.18.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.18.0)
 
 - **Confirmation for every money-moving write** — orders, multi-leg orders, grid strategies, fund orders, DCA plans and price alerts. On clients that speak MCP `2026-07-28` and support form input, you confirm in a form and nothing is placed until you do; other clients get a preview with a `confirmation_code` that expires after 10–20 minutes. DCA, price-alert and multi-leg writes used to run on the first call and are now two-step

@@ -7,6 +7,13 @@ sidebar_icon: newspaper
 
 # Release Notes
 
+### [v0.34.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.34.0)
+
+- **长桥香港账户不再支持 `signals` 和 `signal`** — 账户渠道为 `lb`、`lb_hk`、未指明渠道或无法解析的 token，命令在发出请求前直接报错，`serve` 中对 `/v1/signals` 的原始 API 调用也会被拒绝。其他账户（新加坡、美国、模拟交易）和 `facts` 不受影响
+- **移除 `industry-valuation dist`** — 行业估值分布接口即将下线。[`industry-valuation <SYMBOL>`](/zh-CN/docs/cli/fundamentals/industry-valuation) 不变；查看个股在行业中的百分位排名请用 [`valuation-rank`](/zh-CN/docs/cli/fundamentals/valuation-rank)
+- **美国 API Key token 发送真实的账户渠道** — IPO 和账户请求不再回退为 `lb`
+- **SDK 升级到 5.7**
+
 ### [v0.33.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.33.0)
 
 - **新增香港（AP）账户的账户类命令** — [`edda list`](/zh-CN/docs/cli/account/edda#edda-list) 与 [`edda status`](/zh-CN/docs/cli/account/edda#edda-status) 查看 eDDA 授权，[`stock-transfer in`](/zh-CN/docs/cli/account/stock-transfer#stock-transfer-in) / [`stock-transfer out`](/zh-CN/docs/cli/account/stock-transfer#stock-transfer-out) 查看股票转入 / 转出申请，[`reward list`](/zh-CN/docs/cli/account/reward#reward-list) 查看活动奖励记录，[`coupon list`](/zh-CN/docs/cli/account/coupon#coupon-list) / [`coupon orders`](/zh-CN/docs/cli/account/coupon#coupon-orders) 查看卡券及其关联订单。美国账户执行时会返回错误，提示该命令在美国数据中心不可用

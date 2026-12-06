@@ -7,6 +7,32 @@ sidebar_icon: newspaper
 description: 'Longbridge OpenAPI、CLI、MCP 与 SDK 的更新日志，按时间倒序列出新增命令、接口、MCP 工具及其他变更。'
 ---
 
+## 2026-12-05
+
+### CLI v0.34.0
+
+- **长桥香港账户不再支持 `signals` 和 `signal`** — 命令在发出请求前直接报错；其他账户和 `facts` 不受影响
+- **移除 `industry-valuation dist`** — 行业估值分布接口即将下线。`industry-valuation <SYMBOL>`（同业对比）不变；查看个股在行业中的百分位排名请用 [`valuation-rank`](/zh-CN/docs/cli/fundamentals/valuation-rank)
+- **SDK 升级到 5.7**
+- 完整内容见 [CLI 更新日志](/zh-CN/docs/cli/release-notes)
+
+### MCP v0.19.0
+
+- **长桥香港账户不再提供 `signals` 和 `signal_detail`** — 工具列表中不再出现，直接调用会被拒绝
+- **移除 `industry_valuation_dist`** — `industry_valuation` 不受影响
+- **`finance_calendar` 更快**，单次调用最多覆盖 31 天
+- **修复：指数代码不再被当作参数错误** — 某些数据本来就不支持指数时，不再提示改参数重试
+- 完整内容见 [MCP 更新日志](/zh-CN/docs/mcp/release-notes)
+
+### SDK v5.7.0
+
+- **长桥香港账户不再支持信号接口** — `signals()` 和 `signal()` 不发请求直接返回错误；其他账户不受影响
+- **新增 `BankCard.bind_fail_reason`**，`StockTransferIn` 新增 `agree_at` / `refuse_at` / `cancel_at`
+- **`industry_valuation_dist()` 已弃用** — 该接口即将下线，将在下一个大版本中移除
+- **修复：`stock_transfers_in()` / `stock_transfers_out()` 不传状态时列出全部状态** — 此前只返回已提交的申请
+- **修复：只用 access token 的 OAuth 客户端不再发送空的 `X-Api-Key`** — 网关会因此拒绝合作方 token
+- **Go SDK v0.33.0** 同步提供上述信号限制、弃用说明和股票转仓修复
+
 ## 2026-11-30
 
 ### CLI v0.33.0
