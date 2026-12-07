@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'
 import { resolveUrl, resolveLocale, isSiteRoot } from '@longbridge/openapi-utils'
 import { renderMarkdownExport } from '@/lib/markdown-export'
+import { mcpTools } from '@/lib/mcp-tools-data'
 
 export async function getStaticPaths() {
   const all = await getCollection('docs')
@@ -24,11 +25,12 @@ export async function getStaticPaths() {
 
 export const GET: APIRoute = async ({ props }) => {
   const entry = (props as any).entry
-  // 补页面标题、展开 SDKLinks / QuotePermission，见 src/lib/markdown-export.ts。
+  // 补页面标题、展开 SDKLinks / QuotePermission / McpTools，见 src/lib/markdown-export.ts。
   const body = renderMarkdownExport({
     title: entry.data.title,
     body: entry.body ?? '',
     locale: resolveLocale(entry),
+    mcpTools,
   })
   return new Response(body, {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8' },

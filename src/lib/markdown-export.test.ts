@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { hasH1, parseAttrs, renderMarkdownExport } from './markdown-export'
+import type { McpToolsPayload } from './mcp-tools-markdown'
 
 describe('renderMarkdownExport', () => {
   it('正文没有一级标题时，开头补 frontmatter title；命令行块里的 # 注释不算标题', () => {
@@ -56,6 +57,63 @@ describe('renderMarkdownExport', () => {
     const body =
       '# Style\n\nUse the `<SDKLinks module="trade" method="x" />` tag:\n\n```markdown\n<SDKLinks module="trade" klass="TradeContext" method="submit_order" />\n```\n'
     expect(renderMarkdownExport({ title: 'Style', body, locale: 'en' })).toBe(body)
+  })
+})
+
+const MCP_TOOLS: McpToolsPayload = {
+  tools: [
+    {
+      name: 'macrodata_indicators',
+      title: 'Macro Data Indicators',
+      description: 'List macroeconomic indicators.',
+      inputSchema: {
+        properties: {
+          country: { type: 'string', description: 'Country code.', enum: ['US', 'HK'] },
+          limit: { type: ['integer', 'null'], description: 'Max rows.', default: 20 },
+        },
+        required: ['country'],
+      },
+    },
+    { name: 'finance_calendar', title: 'Finance Calendar', description: 'Upcoming finance events.' },
+  ],
+  locales: {
+    'zh-CN': {
+      tools: {
+        macrodata_indicators: { title: '宏观指标', description: '列出宏观经济指标。', properties: { country: '国家代码。' } },
+      },
+    },
+  },
+}
+
+describe('renderMarkdownExport · McpTools', () => {
+  const body = '# Tools\n\n## Available tools\n\n<McpTools />\n'
+
+  it('展开成工具清单：工具名、标题、说明，参数带类型、必填、枚举和默认值', () => {
+    const md = renderMarkdownExport({ title: 'Tools', body, locale: 'en', mcpTools: MCP_TOOLS })
+    expect(md).not.toContain('<McpTools')
+    expect(md).toContain('### `macrodata_indicators` Macro Data Indicators\n\nList macroeconomic indicators.')
+    expect(md).toContain('- `country` (string, required): Country code. Enum: `"US"` | `"HK"`')
+    expect(md).toContain('- `limit` (integer | null): Max rows. Default: `20`')
+    expect(md).toContain('### `finance_calendar` Finance Calendar\n\nUpcoming finance events.\n\nNo parameters.')
+    expect(md.indexOf('macrodata_indicators')).toBeLessThan(md.indexOf('finance_calendar'))
+  })
+
+  it('按页面语言取 locales 覆盖层，覆盖层没有的回退英文', () => {
+    const cn = renderMarkdownExport({ title: '工具', body, locale: 'zh-CN', mcpTools: MCP_TOOLS })
+    expect(cn).toContain('### `macrodata_indicators` 宏观指标\n\n列出宏观经济指标。\n\n参数：')
+    expect(cn).toContain('- `country` (string, 必填): 国家代码。 枚举: `"US"` | `"HK"`')
+    expect(cn).toContain('- `limit` (integer | null): Max rows. 默认: `20`')
+    expect(cn).toContain('### `finance_calendar` Finance Calendar\n\nUpcoming finance events.\n\n无参数。')
+    const hk = renderMarkdownExport({ title: '工具', body, locale: 'zh-HK', mcpTools: MCP_TOOLS })
+    expect(hk).toContain('### `macrodata_indicators` Macro Data Indicators')
+    expect(hk).toContain('參數：')
+  })
+
+  it('没有工具数据（未传或空清单）时组件标签原样保留；行内代码里的标签不展开', () => {
+    expect(renderMarkdownExport({ title: 'Tools', body, locale: 'en' })).toBe(body)
+    expect(renderMarkdownExport({ title: 'Tools', body, locale: 'en', mcpTools: { tools: [] } })).toBe(body)
+    const inline = '# Style\n\nUse `<McpTools />` here.\n'
+    expect(renderMarkdownExport({ title: 'Style', body: inline, locale: 'en', mcpTools: MCP_TOOLS })).toBe(inline)
   })
 })
 

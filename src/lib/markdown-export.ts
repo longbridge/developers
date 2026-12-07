@@ -5,23 +5,28 @@
  * 只剩组件标签，AI 读不到接口对应的 SDK 方法和所需行情权限。这里统一补齐：
  * - 正文（去掉代码块和命令行块）没有一级标题时，开头补 `# <frontmatter title>`；
  * - `<SDKLinks … />` 展开成 SDK 方法名和各语言 SDK 参考文档链接，网址规则与网页组件共用；
- * - `<QuotePermission … />` 换成所需行情权限说明，文字取自 quote-permissions.yaml，与网页组件一致。
+ * - `<QuotePermission … />` 换成所需行情权限说明，文字取自 quote-permissions.yaml，与网页组件一致；
+ * - `<McpTools />` 展开成 MCP 工具清单（工具名、标题、说明、参数），数据和网页组件同一份，
+ *   由调用方传入（见 mcp-tools-markdown.ts）；没传或清单为空时保留原标签。
  * 代码块和行内代码里的组件示例（如写作规范页）原样保留。`<CliCommand>`、`:::` 提示块不处理。
  */
 
 import type { Locale } from '@longbridge/openapi-utils'
 import { resolveSdkLinks } from '@longbridge/openapi-ui/sdk-links'
 import { quotePermissionCallout } from '@longbridge/openapi-api-reference/markdown'
+import { mcpToolsMarkdown, type McpToolsPayload } from './mcp-tools-markdown'
 
 export interface MarkdownExportInput {
   title?: string
   body: string
   locale: Locale
+  /** `<McpTools />` 用的工具清单（.data/mcp-tools.json）。 */
+  mcpTools?: McpToolsPayload
 }
 
 /** 生成文档页 `.md` 的完整文本。 */
-export function renderMarkdownExport({ title, body, locale }: MarkdownExportInput): string {
-  const expanded = mapOutsideCode(body, (text) => expandComponents(text, locale))
+export function renderMarkdownExport({ title, body, locale, mcpTools }: MarkdownExportInput): string {
+  const expanded = mapOutsideCode(body, (text) => expandComponents(text, locale, mcpTools))
   const heading = title?.trim()
   if (!heading || hasH1(body)) return expanded
   return `# ${heading}\n\n${expanded.replace(/^\s+/, '')}`
@@ -49,12 +54,13 @@ function mapOutsideCode(body: string, fn: (text: string) => string): string {
   return out + fn(body.slice(last))
 }
 
-// 行内代码（不跨行）原样保留；自闭合的 SDKLinks、QuotePermission 展开。
-const TOKEN = /(`+)[^\n]*?\1|<(SDKLinks|QuotePermission)\b([^>]*?)\/>/g
+// 行内代码（不跨行）原样保留；自闭合的 SDKLinks、QuotePermission、McpTools 展开。
+const TOKEN = /(`+)[^\n]*?\1|<(SDKLinks|QuotePermission|McpTools)\b([^>]*?)\/>/g
 
-function expandComponents(text: string, locale: Locale): string {
+function expandComponents(text: string, locale: Locale, mcpTools?: McpToolsPayload): string {
   return text.replace(TOKEN, (match, tick: string | undefined, tag: string, rawAttrs: string) => {
     if (tick) return match
+    if (tag === 'McpTools') return mcpToolsMarkdown(mcpTools, locale) ?? match
     const attrs = parseAttrs(rawAttrs)
     if (tag === 'SDKLinks') return sdkLinksMarkdown(attrs, locale) ?? match
     return quotePermissionCallout(
