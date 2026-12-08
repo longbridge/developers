@@ -101,8 +101,8 @@ describe('renderMarkdownExport · McpTools', () => {
   it('按页面语言取 locales 覆盖层，覆盖层没有的回退英文', () => {
     const cn = renderMarkdownExport({ title: '工具', body, locale: 'zh-CN', mcpTools: MCP_TOOLS })
     expect(cn).toContain('### `macrodata_indicators` 宏观指标\n\n列出宏观经济指标。\n\n参数：')
-    expect(cn).toContain('- `country` (string, 必填): 国家代码。 枚举: `"US"` | `"HK"`')
-    expect(cn).toContain('- `limit` (integer | null): Max rows. 默认: `20`')
+    expect(cn).toContain('- `country` (string, 必填): 国家代码。枚举：`"US"` | `"HK"`')
+    expect(cn).toContain('- `limit` (integer | null): Max rows. 默认：`20`')
     expect(cn).toContain('### `finance_calendar` Finance Calendar\n\nUpcoming finance events.\n\n无参数。')
     const hk = renderMarkdownExport({ title: '工具', body, locale: 'zh-HK', mcpTools: MCP_TOOLS })
     expect(hk).toContain('### `macrodata_indicators` Macro Data Indicators')
