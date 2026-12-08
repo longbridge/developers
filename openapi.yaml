@@ -1245,8 +1245,8 @@ x-websocket:
           x-quote-command: static
           x-subgroup: Stocks
           name: Static Info
-          x-name-zh: 标的基础信息
-          x-name-zh-hk: 標的基礎信息
+          x-name-zh: 基本信息
+          x-name-zh-hk: 基本資訊
           cmd: 10
           direction: request
           description: |
@@ -2302,9 +2302,9 @@ x-websocket:
           x-subgroup: Warrants
           x-subgroup-zh: 轮证
           x-subgroup-zh-hk: 輪證
-          name: Warrant Quotes
-          x-name-zh: 权证实时报价
-          x-name-zh-hk: 權證實時報價
+          name: Quotes
+          x-name-zh: 实时报价
+          x-name-zh-hk: 實時報價
           cmd: 13
           direction: request
           description: |
@@ -2932,7 +2932,7 @@ x-websocket:
           x-subgroup: Stocks
           name: Broker Queue
           x-name-zh: 经纪队列
-          x-name-zh-hk: 經紀隊列
+          x-name-zh-hk: 券商佇列
           cmd: 15
           direction: request
           description: |
@@ -3203,8 +3203,8 @@ x-websocket:
         - id: ws-broker-ids
           x-subgroup: Stocks
           name: Broker IDs
-          x-name-zh: 经纪商席位
-          x-name-zh-hk: 經紀商席位
+          x-name-zh: 券商席位 ID
+          x-name-zh-hk: 券商席位 ID
           cmd: 16
           direction: request
           description: |
@@ -3433,8 +3433,8 @@ x-websocket:
           x-quote-command: trades
           x-subgroup: Stocks
           name: Trades
-          x-name-zh: 成交明细
-          x-name-zh-hk: 成交明細
+          x-name-zh: 逐笔明细
+          x-name-zh-hk: 逐筆明細
           cmd: 17
           direction: request
           description: |
@@ -3693,8 +3693,8 @@ x-websocket:
           x-quote-command: intraday
           x-subgroup: Stocks
           name: Intraday
-          x-name-zh: 分时
-          x-name-zh-hk: 分時
+          x-name-zh: 分时数据
+          x-name-zh-hk: 分時數據
           cmd: 18
           direction: request
           description: |
@@ -4235,9 +4235,9 @@ x-websocket:
               x-description-zh-hk: "交易時段"
         - id: ws-optionchain-date
           x-subgroup: Options
-          name: Option Chain Expiry Dates
-          x-name-zh: 期权链到期日
-          x-name-zh-hk: 期權鏈到期日
+          name: Expiry Dates
+          x-name-zh: 到期日列表
+          x-name-zh-hk: 到期日列表
           cmd: 20
           direction: request
           description: |
@@ -4434,9 +4434,9 @@ x-websocket:
               x-description-zh-hk: "標的對應的期權鏈到期日列表，使用 YYMMDD 格式"
         - id: ws-optionchain-strike
           x-subgroup: Options
-          name: Option Chain Info
-          x-name-zh: 期权链行权价
-          x-name-zh-hk: 期權鏈行權價
+          name: Option Chain
+          x-name-zh: 期权链
+          x-name-zh-hk: 期權鏈
           cmd: 21
           direction: request
           description: |
@@ -4672,9 +4672,9 @@ x-websocket:
           x-subgroup: Warrants
           x-subgroup-zh: 轮证
           x-subgroup-zh-hk: 輪證
-          name: Warrant Issuers
-          x-name-zh: 权证发行商
-          x-name-zh-hk: 權證發行商
+          name: Issuers
+          x-name-zh: 发行商列表
+          x-name-zh-hk: 發行商列表
           cmd: 22
           direction: request
           description: |
@@ -4901,9 +4901,9 @@ x-websocket:
           x-subgroup: Warrants
           x-subgroup-zh: 轮证
           x-subgroup-zh-hk: 輪證
-          name: Warrant Screener
-          x-name-zh: 权证筛选
-          x-name-zh-hk: 權證篩選
+          name: Screener
+          x-name-zh: 筛选器
+          x-name-zh-hk: 篩選器
           cmd: 23
           direction: request
           description: |
@@ -5333,9 +5333,9 @@ x-websocket:
         - id: ws-capital-flow
           x-quote-command: capital
           x-subgroup: Analytics
-          name: Capital Flow (Intraday)
-          x-name-zh: 资金流向 (分时)
-          x-name-zh-hk: 資金流向 (分時)
+          name: Capital Flow
+          x-name-zh: 资金流向
+          x-name-zh-hk: 資金流向
           cmd: 24
           direction: request
           description: |
@@ -5826,9 +5826,9 @@ x-websocket:
         - id: ws-calc-index
           x-quote-command: calc-index
           x-subgroup: Analytics
-          name: Calc Indexes
-          x-name-zh: 计算指标
-          x-name-zh-hk: 計算指標
+          name: Calc Index
+          x-name-zh: 关键指标
+          x-name-zh-hk: 關鍵指標
           cmd: 26
           direction: request
           description: |
@@ -6286,7 +6286,7 @@ x-websocket:
         - id: ws-history-candlestick
           x-quote-command: kline
           x-subgroup: Stocks
-          name: History Candlesticks
+          name: Historical Candlesticks
           x-name-zh: 历史 K 线
           x-name-zh-hk: 歷史 K 線
           cmd: 27
@@ -12270,9 +12270,9 @@ paths:
   /v1/quote/options/expiry-dates:
     post:
       operationId: list_option_expiry_dates
-      summary: Option Expiry Dates
-      x-summary-zh: 期权到期日列表
-      x-summary-zh-hk: 期權到期日列表
+      summary: Expiry Dates
+      x-summary-zh: 到期日列表
+      x-summary-zh-hk: 到期日列表
       description: |
         This API is used to obtain the list of expiration dates of the option chain.
 
@@ -12433,9 +12433,9 @@ paths:
   /v1/quote/warrants/quotes:
     post:
       operationId: list_warrant_quotes
-      summary: Warrant Quotes
-      x-summary-zh: 轮证实时报价
-      x-summary-zh-hk: 輪證實時報價
+      summary: Quotes
+      x-summary-zh: 实时报价
+      x-summary-zh-hk: 實時報價
       description: |
         This API is used to obtain the real-time quotes of HK warrants, including the warrant-specific data.
 
@@ -12752,9 +12752,9 @@ paths:
   /v1/quote/warrants/issuers:
     post:
       operationId: list_warrant_issuers
-      summary: Warrant Issuers
-      x-summary-zh: 轮证发行商列表
-      x-summary-zh-hk: 輪證發行商列表
+      summary: Issuers
+      x-summary-zh: 发行商列表
+      x-summary-zh-hk: 發行商列表
       description: |
         This API is used to obtain the warrant issuer IDs data (which can be synchronized once a day).
 
@@ -12933,9 +12933,9 @@ paths:
   /v1/quote/warrants:
     post:
       operationId: list_warrants
-      summary: Warrant Screener
-      x-summary-zh: 轮证筛选器
-      x-summary-zh-hk: 輪證篩選器
+      summary: Screener
+      x-summary-zh: 筛选器
+      x-summary-zh-hk: 篩選器
       description: |
         This API is used to obtain the quotes of HK warrants, and supports sorting and filtering.
 
