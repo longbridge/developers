@@ -3,7 +3,7 @@
 // auto layer; OVERRIDES below hand-map the items whose openapi id doesn't match
 // the docs filename (submit_order↔submit, dca_create↔create_dca, grid_*↔*,
 // list_topics↔topics, ai_workspaces↔workspaces, valuation↔valuations, …).
-// Items with no docs page at all (signals, security_facts, list_securities, …)
+// Items with no docs page at all (security_facts, list_securities, …)
 // stay absent and sort after the documented leaves.
 import { DOCS_ORDER as AUTO } from './docs-order.generated'
 
