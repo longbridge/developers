@@ -8,6 +8,32 @@
 import { DOCS_ORDER as AUTO } from './docs-order.generated'
 
 const OVERRIDES: Record<string, number> = {
+  // HTTP versions of the WebSocket pull commands sit right before their WS peer
+  // (same position; endpoints are listed before WS commands and the sort is stable).
+  // Quote / Stocks
+  list_static_info: 1,
+  list_quotes: 2,
+  get_depth: 5,
+  list_brokers: 6,
+  list_participants: 7,
+  list_trades: 8,
+  get_intraday: 9,
+  list_history_candlesticks: 10,
+  list_candlesticks: 20,
+  // Quote / Options
+  list_option_quotes: 3,
+  list_option_expiry_dates: 11,
+  // Quote / Warrants
+  list_warrant_quotes: 4,
+  list_warrant_issuers: 13,
+  list_warrants: 14,
+  // Quote / Analytics
+  get_capital_flow: 17,
+  get_capital_distribution: 18,
+  list_calc_indexes: 19,
+  // Market / Market Status (docs market/status positions)
+  list_trading_sessions: 4,
+  list_trading_days: 6,
   // Quote / Options
   'ws-optionchain-strike': 12,
   // Quote / Warrants (own subgroup, docs quote/warrants positions)
