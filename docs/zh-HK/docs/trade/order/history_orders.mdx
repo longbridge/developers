@@ -386,7 +386,7 @@ func main() {
 | ∟ limit_offset      | string   | true     | `TSLPAMT` / `TSLPPCT` 訂單指定價差。<br/><br/>當訂單不是 `TSLPAMT` / `TSLPPCT` 訂單時為空字符串。                                                                                   |
 | ∟ trigger_status    | string   | true     | 條件單觸發狀態<br/> 當訂單不是條件單或條件單未觸發時，觸發狀態為 NOT_USED<br/><br/> **可選值：**<br/> `NOT_USED` - 未激活 `DEACTIVE` - 已失效 `ACTIVE` - 已激活 `RELEASED` - 已觸發 |
 | ∟ currency          | string   | true     | 結算貨幣                                                                                                                                                                            |
-| ∟ outside_rth       | string   | true     | 是否允許盤前盤後<br/> 當訂單不是美股時，默認為 UnknownOutsideRth<br/><br/> **可選值：**<br/> `RTH_ONLY` - 不允許盤前盤後<br/> `ANY_TIME` - 允許盤前盤後<br/> `OVERNIGHT` - 夜盤     |
+| ∟ outside_rth       | string   | true     | 是否允許盤前盤後<br/> 當訂單不是美股時，默認為 UnknownOutsideRth<br/><br/> **可選值：**<br/> `RTH_ONLY` - 不允許盤前盤後<br/> `ANY_TIME` - 允許盤前盤後<br/> `OVERNIGHT` - 夜盤<br/> `OPTION_PRE_MARKET` - 期權盤前<br/> `PRE_MARKET_AND_OVERNIGHT` - 期權盤前及夜盤     |
 | ∟ remark            | string   | true     | 備註                                                                                                                                                                                |
 | ∟ limit_depth_level | int32    | true     | 指定買賣檔位   |
 | ∟ monitor_price     | string   | true     | 監控價格       |
