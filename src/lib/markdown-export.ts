@@ -7,7 +7,9 @@
  * - `<SDKLinks … />` 展开成 SDK 方法名和各语言 SDK 参考文档链接，网址规则与网页组件共用；
  * - `<QuotePermission … />` 换成所需行情权限说明，文字取自 quote-permissions.yaml，与网页组件一致；
  * - `<McpTools />` 展开成 MCP 工具清单（工具名、标题、说明、参数），数据和网页组件同一份，
- *   由调用方传入（见 mcp-tools-markdown.ts）；没传或清单为空时保留原标签。
+ *   由调用方传入（见 mcp-tools-markdown.ts）；没传或清单为空时保留原标签；
+ * - 整页组件 `<Skill />`、`<Pricing />` 展开成网页上的文字（见 skill-markdown.ts、pricing-markdown.ts）；
+ * - `<SDK />` 是 SDK 页的页头（只有「SDK」标题和插图，标题已由 frontmatter 补上），去掉；带 description 时留下说明文字。
  * 代码块和行内代码里的组件示例（如写作规范页）原样保留。`<CliCommand>`、`:::` 提示块不处理。
  */
 
@@ -15,6 +17,8 @@ import type { Locale } from '@longbridge/openapi-utils'
 import { resolveSdkLinks } from '@longbridge/openapi-ui/sdk-links'
 import { quotePermissionCallout } from '@longbridge/openapi-api-reference/markdown'
 import { mcpToolsMarkdown, type McpToolsPayload } from './mcp-tools-markdown'
+import { pricingPageMarkdown } from './pricing-markdown'
+import { skillPageMarkdown } from './skill-markdown'
 
 export interface MarkdownExportInput {
   title?: string
@@ -54,14 +58,17 @@ function mapOutsideCode(body: string, fn: (text: string) => string): string {
   return out + fn(body.slice(last))
 }
 
-// 行内代码（不跨行）原样保留；自闭合的 SDKLinks、QuotePermission、McpTools 展开。
-const TOKEN = /(`+)[^\n]*?\1|<(SDKLinks|QuotePermission|McpTools)\b([^>]*?)\/>/g
+// 行内代码（不跨行）原样保留；自闭合的 SDKLinks、QuotePermission、McpTools、Skill、Pricing、SDK 展开。
+const TOKEN = /(`+)[^\n]*?\1|<(SDKLinks|QuotePermission|McpTools|Skill|Pricing|SDK)\b([^>]*?)\/>/g
 
 function expandComponents(text: string, locale: Locale, mcpTools?: McpToolsPayload): string {
   return text.replace(TOKEN, (match, tick: string | undefined, tag: string, rawAttrs: string) => {
     if (tick) return match
     if (tag === 'McpTools') return mcpToolsMarkdown(mcpTools, locale) ?? match
+    if (tag === 'Skill') return skillPageMarkdown(locale)
+    if (tag === 'Pricing') return pricingPageMarkdown(locale)
     const attrs = parseAttrs(rawAttrs)
+    if (tag === 'SDK') return str(attrs.description) ?? ''
     if (tag === 'SDKLinks') return sdkLinksMarkdown(attrs, locale) ?? match
     return quotePermissionCallout(
       { command: str(attrs.command), level: str(attrs.level), market: str(attrs.market) },
