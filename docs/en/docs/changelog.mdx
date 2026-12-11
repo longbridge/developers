@@ -66,6 +66,19 @@ description: 'Release notes for Longbridge OpenAPI, CLI, MCP and SDKs, newest fi
 - **Fix: `deposits` stopped at 10 records** — the page size is capped at 20
 - See the [MCP release notes](/docs/mcp/release-notes) for the full list
 
+### SDK v5.6.0
+
+- **Account records for AP accounts** — `AssetContext` gains read APIs for the money movement, campaign rewards and coupons of the account the token belongs to, in all six languages: `bank_cards()` (linked cards with verification, witness and binding status, and their eDDA / bank-securities / FPS authorizations), `edda_applications(card_id, currency)`, `stock_transfers_in()` / `stock_transfers_out()`, `reward_records()`, `coupons()`, `coupon_orders(card_id, type)`, `deposits()` and `withdrawals()`. They need the `account.read` scope and are available to AP (Hong Kong) accounts only: a US-account session gets a region error before any request is sent
+  - Status codes are typed enums; each also keeps the server's raw code (`<field>_raw`), so a code the SDK does not know yet is not lost
+  - `coupons()` models each coupon's type-specific terms (commission, quote, stock, platform-fee, IPO, interest, crypto, AI benefit and more), with code meanings taken from the Longbridge app
+  - `deposits()` and `withdrawals()` gain date filters and return `has_more`. `deposits()` asks for at most 20 records per page, because the deposit list returns only 10 records for any larger page size
+  - Holder names, postal addresses, ID-document and receipt images and redemption secrets are not modelled; account numbers are returned as the server sends them
+- **`CashInfo.redemption_cash`** — the redeemable cash that [account balance](/docs/trade/asset/account) returns for each currency, previously dropped by the SDK
+- **[Business segments](/docs/fundamental/fundamental/business-segments) return the full payload** — `business_segments()` adds the fiscal period label and dates, year-on-year change, each segment's absolute `value` and stable `id`, and the regional breakdown (`regionals`)
+- **Fix: grid and multi-leg orders accept zero-padded HK symbols** — 5.5.0 canonicalized `00700.HK` → `700.HK` for trade and asset calls only; the grid and multi-leg builders now do it too
+- **Fix: an invalid fund filter fails instead of being ignored (C / C++ / Java)** — `FundContext.funds` dropped a `filter` that was not valid JSON and returned the whole unfiltered catalogue; it now returns an error, as Node.js and Python already did
+- **Go SDK v0.32.0** ships the same account APIs and `CashInfo.RedemptionCash`
+
 ## 2026-11-23
 
 ### CLI v0.32.0
