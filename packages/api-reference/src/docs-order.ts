@@ -23,6 +23,7 @@ const OVERRIDES: Record<string, number> = {
   // Quote / Options
   list_option_quotes: 3,
   list_option_expiry_dates: 11,
+  list_option_strikes: 12,
   // Quote / Warrants
   list_warrant_quotes: 4,
   list_warrant_issuers: 13,
