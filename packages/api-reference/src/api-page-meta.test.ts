@@ -47,7 +47,7 @@ describe('apiPageMeta', () => {
     expect(name('en', 'signals')).toBe('Signals')
     expect(name('zh-CN', 'signals')).toBe('策略信号')
     expect(name('en', 'ws-intraday')).toBe('Intraday')
-    expect(name('zh-CN', 'ws-intraday')).toBe('分时')
+    expect(name('zh-CN', 'ws-intraday')).toBe('分时数据')
   })
 
   it.each(LOCALES)('%s：每页都有非空接口名', (locale) => {
