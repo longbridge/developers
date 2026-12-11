@@ -5,8 +5,8 @@
  */
 
 // Drop a leading *read* verb from a GET endpoint name — the GET badge already
-// says "read", so "Query Signals" → "Signals", "Get Signal Detail" → "Signal
-// Detail", "获取自选股分组" → "自选股分组". Any other verb (Create / Submit /
+// says "read", so "Query Tradable Securities List" → "Tradable Securities
+// List", "获取自选股分组" → "自选股分组". Any other verb (Create / Submit /
 // Cancel / Suspend / Replace / 删除 / 暂停 …) names the operation itself and is
 // kept: several POST/PUT/DELETE endpoints share a resource noun ("Submit /
 // Cancel / Suspend Grid Order"), and stripping their verbs would leave
