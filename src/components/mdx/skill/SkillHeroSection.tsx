@@ -400,3 +400,5 @@ export function SkillHeroSection({ locale }: { locale: Locale }) {
     </section>
   )
 }
+
+export { LOCALE as SKILL_HERO_COPY, SKILL_AGENTS }

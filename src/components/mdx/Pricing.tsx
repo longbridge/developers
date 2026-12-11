@@ -657,3 +657,5 @@ export function Pricing({ locale: initialLocale = 'en' }: { locale?: 'en' | 'zh-
     </div>
   )
 }
+
+export { LOCALE as PRICING_COPY, MATRIX_ROW_DATA as PRICING_MATRIX }

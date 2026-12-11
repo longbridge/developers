@@ -117,6 +117,56 @@ describe('renderMarkdownExport · McpTools', () => {
   })
 })
 
+describe('renderMarkdownExport · 整页组件', () => {
+  const sizeOf = (text: string) => new TextEncoder().encode(text).length
+
+  it('Skill 展开成简介、Skill 目录、能力清单和安装方式，三种语言都超过 2 KB', () => {
+    for (const locale of ['en', 'zh-CN', 'zh-HK'] as const) {
+      const md = renderMarkdownExport({ title: 'Skill', body: '<Skill />', locale })
+      expect(md).not.toContain('<Skill')
+      expect(sizeOf(md)).toBeGreaterThan(2048)
+      expect(md).toContain('npx skills add longbridge/skills -g --skill longbridge-market-data')
+      expect(md).toContain('https://open.longbridge.com/skill/longbridge-all.zip')
+    }
+    const en = renderMarkdownExport({ title: 'Skill', body: '<Skill />', locale: 'en' })
+    expect(en.split('\n')[0]).toBe('# Skill')
+    // 13 个 Skill 各一节，带示例提问
+    expect(en.match(/^### /gm)!.length).toBeGreaterThanOrEqual(13)
+    expect(en).toContain('### Market Data')
+    expect(en).toContain('Example prompt: ')
+    // 文案里的 HTML 链接转成 Markdown 链接
+    expect(en).toContain('[screen stocks](https://longbridge.com/en/screener)')
+    expect(en).not.toMatch(/<a\b/)
+    const zhHK = renderMarkdownExport({ title: 'Skill', body: '<Skill />', locale: 'zh-HK' })
+    expect(zhHK).toContain('即時行情數據')
+  })
+
+  it('Pricing 展开成免费项、套餐、功能对比表和常见问题，三种语言都超过 2 KB', () => {
+    for (const locale of ['en', 'zh-CN', 'zh-HK'] as const) {
+      const md = renderMarkdownExport({ title: 'Pricing', body: '<Pricing />', locale })
+      expect(md).not.toContain('<Pricing')
+      expect(sizeOf(md)).toBeGreaterThan(2048)
+    }
+    const en = renderMarkdownExport({ title: 'Pricing', body: '<Pricing />', locale: 'en' })
+    expect(en).toContain('| | US LV1 (Free) | OPRA (Paid) | HK LV1 (Free (promo)) | HK LV2 (Paid) | CN LV1 (Free (promo)) |')
+    // 「Basic APIs」所有档位都有；「Broker queue (HK)」只有 HK LV2
+    expect(en).toContain('| Basic APIs | ✓ | ✓ | ✓ | ✓ | ✓ |')
+    expect(en).toContain('| Broker queue (HK) | — | — | — | ✓ | — |')
+    // 对比表单元格里的换行压成一行
+    expect(en).toContain('| CN A-shares real-time (China mainland IP only; other regions: 15-min delay) |')
+    expect(en).toContain('### Can I cancel anytime?')
+  })
+
+  it('SDK 页头组件去掉，带 description 时留下说明；代码块里的整页组件原样保留', () => {
+    expect(renderMarkdownExport({ title: 'SDK', body: '<SDK />\n\nBody', locale: 'en' })).toBe('# SDK\n\nBody')
+    expect(renderMarkdownExport({ body: '<SDK description="Multi-language SDKs" />', locale: 'en' })).toBe(
+      'Multi-language SDKs'
+    )
+    const fenced = '```mdx\n<Skill />\n<Pricing />\n```'
+    expect(renderMarkdownExport({ body: fenced, locale: 'en' })).toBe(fenced)
+  })
+})
+
 describe('parseAttrs', () => {
   it('识别字符串、表达式、布尔和 Vue 绑定写法', () => {
     expect(parseAttrs(' module="quote" level={3} hideGo :title="false" go=\'X\'')).toEqual({
