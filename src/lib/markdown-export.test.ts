@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { hasH1, parseAttrs, renderMarkdownExport } from './markdown-export'
 import type { McpToolsPayload } from './mcp-tools-markdown'
+import { PRICING_COPY } from '../components/mdx/Pricing'
 
 describe('renderMarkdownExport', () => {
   it('正文没有一级标题时，开头补 frontmatter title；命令行块里的 # 注释不算标题', () => {
@@ -155,6 +156,23 @@ describe('renderMarkdownExport · 整页组件', () => {
     // 对比表单元格里的换行压成一行
     expect(en).toContain('| CN A-shares real-time (China mainland IP only; other regions: 15-min delay) |')
     expect(en).toContain('### Can I cancel anytime?')
+  })
+
+  it('Pricing 的付费套餐区块网页对美国用户隐藏，Markdown 不写套餐和开通说明，只留一句指向网页', () => {
+    const links = { en: '/pricing', 'zh-CN': '/zh-CN/pricing', 'zh-HK': '/zh-HK/pricing' } as const
+    for (const locale of ['en', 'zh-CN', 'zh-HK'] as const) {
+      const md = renderMarkdownExport({ title: 'Pricing', body: '<Pricing />', locale })
+      const copy = PRICING_COPY[locale]
+      for (const plan of copy.plan.items) {
+        expect(md).not.toContain(plan.name)
+        expect(md).not.toContain(plan.tagline)
+      }
+      expect(md).not.toContain(`## ${copy.realtime.title}`)
+      expect(md).toContain(`(https://open.longbridge.com${links[locale]})`)
+    }
+    expect(renderMarkdownExport({ title: 'Pricing', body: '<Pricing />', locale: 'zh-CN' })).toContain(
+      '付费行情套餐请在[网页]'
+    )
   })
 
   it('SDK 页头组件去掉，带 description 时留下说明；代码块里的整页组件原样保留', () => {
