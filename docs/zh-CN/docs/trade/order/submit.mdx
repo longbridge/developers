@@ -103,6 +103,8 @@ longbridge order buy 700.HK 100 --price 400 --delayed-until 2026-12-16T09:30:00+
 
 可通过[改单](./replace)修改提交时间（`delayed_until` 传新的时间），或转为普通订单（`delayed_until` 传 `1`）。订单查询接口通过 `delayed_until` 字段返回该时间。
 
+改单修改 `delayed_until` 时须同时传 `quantity` 和 `price`（不改则传当前值）。购买力在下单时即校验，而非到达提交时间时。香港（AP）账户的订单详情会返回 `delayed_until`。
+
 [CLI](/zh-CN/docs/cli/orders/order#定时下单) 在 `order buy` / `order sell` / `order replace` 上以 `--delayed-until` 传入，[Longbridge MCP](/zh-CN/docs/mcp/tools) 在 `submit_order` / `submit_multileg_order` / `replace_order` 上以 `delayed_until` 传入。两者都接受 Unix 秒或带时区的 RFC3339 时间（如 `2026-12-16T09:30:00+08:00`），改单时传 `clear` 则转为普通订单。
 
 ## Examples
