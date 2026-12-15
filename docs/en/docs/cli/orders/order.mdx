@@ -45,7 +45,7 @@ longbridge order replace 701276261045858304 --qty 100 --delayed-until 2026-12-17
 longbridge order replace 701276261045858304 --qty 100 --delayed-until clear
 ```
 
-A [time-condition order](/docs/trade/order/submit#time-condition-orders) stays in `DelayedNotReported` until its time. `--delayed-until` takes Unix seconds or an RFC3339 time with an offset, and works with `LO`, `MO`, `LIT` and `MIT` orders, plus `ELO` in Hong Kong. The time is part of the preview and the confirmation code; `order detail` shows it.
+A [time-condition order](/docs/trade/order/submit#time-condition-orders) stays in `DelayedNotReported` until its time. `--delayed-until` takes Unix seconds or an RFC3339 time with an offset, and works with `LO`, `MO`, `LIT` and `MIT` orders, plus `ELO` in Hong Kong. The time is part of the preview and the confirmation code; `order detail` shows it for Hong Kong (AP) accounts.
 
 ### Cancel an open order
 

@@ -45,7 +45,7 @@ longbridge order replace 701276261045858304 --qty 100 --delayed-until 2026-12-17
 longbridge order replace 701276261045858304 --qty 100 --delayed-until clear
 ```
 
-[時間條件單](/zh-HK/docs/trade/order/submit#時間條件單)在到達指定時間前保持 `DelayedNotReported` 狀態。`--delayed-until` 接受 Unix 秒或帶時區的 RFC3339 時間，支持 `LO`、`MO`、`LIT`、`MIT`，港股另支持 `ELO`。提交時間會顯示在預覽中並計入確認碼；`order detail` 亦會顯示該時間。
+[時間條件單](/zh-HK/docs/trade/order/submit#時間條件單)在到達指定時間前保持 `DelayedNotReported` 狀態。`--delayed-until` 接受 Unix 秒或帶時區的 RFC3339 時間，支持 `LO`、`MO`、`LIT`、`MIT`，港股另支持 `ELO`。提交時間會顯示在預覽中並計入確認碼；香港（AP）賬戶的 `order detail` 亦會顯示該時間。
 
 ### 撤銷未成交委託
 
