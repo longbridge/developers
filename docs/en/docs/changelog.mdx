@@ -15,11 +15,11 @@ description: 'Release notes for Longbridge OpenAPI, CLI, MCP and SDKs, newest fi
 
 ### CLI
 
-- **[Time-condition orders](/docs/cli/orders/order#schedule-an-order)** — `order buy` / `order sell` take `--delayed-until` (Unix seconds or an RFC3339 time with an offset); `order replace --delayed-until` changes the time, or `clear` submits the order now. The time is part of the preview and the confirmation code, and `order detail` shows it
+- **[Time-condition orders](/docs/cli/orders/order#schedule-an-order)** — `order buy` / `order sell` take `--delayed-until` (Unix seconds or an RFC3339 time with an offset); `order replace --delayed-until` changes the time, or `clear` submits the order now (`0` and `1` work as in the API). The preview shows the time in UTC and on the clock it was written in, the time is part of the confirmation code, and `order detail` shows it
 
 ### MCP
 
-- **Time-condition orders** — `submit_order`, `submit_multileg_order` and `replace_order` take `delayed_until` (Unix seconds or an RFC3339 time with an offset; `replace_order` also takes `"clear"`). The time is shown in the dry-run preview and covered by the confirmation code
+- **Time-condition orders** — `submit_order`, `submit_multileg_order` and `replace_order` take `delayed_until` (Unix seconds or an RFC3339 time with an offset; `replace_order` also takes `"clear"`, and `0` / `1` work as in the API). The dry-run preview shows the time in UTC and in the exchange's time zone, and the confirmation code covers it
 
 ## 2026-12-05
 

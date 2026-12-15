@@ -15,11 +15,11 @@ description: 'Longbridge OpenAPI、CLI、MCP 與 SDK 的更新日誌，按時間
 
 ### CLI
 
-- **[時間條件單](/zh-HK/docs/cli/orders/order#定時下單)** — `order buy` / `order sell` 新增 `--delayed-until`（Unix 秒或帶時區的 RFC3339 時間）；`order replace --delayed-until` 修改提交時間，傳 `clear` 則立即提交。提交時間會顯示在預覽中並計入確認碼，`order detail` 亦會顯示該時間
+- **[時間條件單](/zh-HK/docs/cli/orders/order#定時下單)** — `order buy` / `order sell` 新增 `--delayed-until`（Unix 秒或帶時區的 RFC3339 時間）；`order replace --delayed-until` 修改提交時間，傳 `clear` 則立即提交（`0`、`1` 與 API 含義一致）。預覽同時顯示 UTC 及輸入時所用時區的時間，提交時間計入確認碼，`order detail` 亦會顯示該時間
 
 ### MCP
 
-- **時間條件單** — `submit_order`、`submit_multileg_order`、`replace_order` 新增 `delayed_until` 參數（Unix 秒或帶時區的 RFC3339 時間；`replace_order` 亦可傳 `"clear"`）。提交時間會顯示在試運行預覽中並計入確認碼
+- **時間條件單** — `submit_order`、`submit_multileg_order`、`replace_order` 新增 `delayed_until` 參數（Unix 秒或帶時區的 RFC3339 時間；`replace_order` 亦可傳 `"clear"`，`0`、`1` 與 API 含義一致）。試運行預覽同時顯示 UTC 及交易所所在時區的時間，確認碼涵蓋提交時間
 
 ## 2026-12-05
 
