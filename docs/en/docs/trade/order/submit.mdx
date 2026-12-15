@@ -106,7 +106,7 @@ Supported markets and order types:
 
 Use [Replace Order](./replace) to change the time (`delayed_until` set to a new time) or turn it into a regular order (`delayed_until` set to `1`). Order queries return the time in the `delayed_until` field.
 
-A replace that changes `delayed_until` must also pass `quantity` and `price` (the current values to keep them). Buying power is checked when the order is placed, not when it is submitted. Order detail returns `delayed_until` for Hong Kong (AP) accounts.
+A replace that changes `delayed_until` must also pass `quantity` and the order's price fields (`price` for a limit order, `trigger_price` for `MIT`, both for `LIT`; the current values to keep them). A held `LIT` / `MIT` order shows `VarietiesNotReported` instead of `DelayedNotReported`. Buying power is checked when the order is placed, not when it is submitted. Order detail returns `delayed_until` for Hong Kong (AP) accounts.
 
 The [CLI](/docs/cli/orders/order#schedule-an-order) takes it as `--delayed-until` on `order buy` / `order sell` / `order replace`, and [Longbridge MCP](/docs/mcp/tools) as `delayed_until` on `submit_order` / `submit_multileg_order` / `replace_order`. Both accept Unix seconds or an RFC3339 time with an offset (e.g. `2026-12-16T09:30:00+08:00`), and `clear` on replace to turn it into a regular order.
 
