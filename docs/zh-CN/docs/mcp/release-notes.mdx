@@ -8,6 +8,30 @@ description: 'Longbridge MCP 服务每个版本的变化：新工具、问题修
 
 # 更新日志
 
+### [v0.20.1](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.20.1)
+
+- **时间条件单**：`submit_order`、`submit_multileg_order`、`replace_order` 新增 `delayed_until`（Unix 秒或带时区的 RFC3339 时间，最长 90 天），订单先挂起（`DelayedNotReported`，`LIT` / `MIT` 为 `VarietiesNotReported`），到时自动提交。`replace_order` 可传新的时间，或传 `"clear"` 立即提交；修改时间须同时传订单的价格字段（`price`，`MIT` 为 `trigger_price`，`LIT` 两者都要），试运行时即校验。预览同时显示 UTC 和交易所所在时区的时间，确认码覆盖提交时间。详见[时间条件单](/zh-CN/docs/trade/order/submit#时间条件单)
+- **`invest_relation` 标题改为「对外持股」**：列出该标的所属公司持股的上市公司；工具名不变
+- **私有账户类工具的 `openWorldHint` 改为 `false`**：账户、订单、对账单、自选股、价格提醒类工具；行情、内容和下单类保持 `true`。仅为提示，权限与确认流程不变
+
+### [v0.20.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.20.0)
+
+- **每个工具都发布 `outputSchema`，每次成功调用都带 `structuredContent`**：对象中的 `_outcome` 字段标明分支（`data`、`array`、`jq`、`error`、`dry_run`、`unvalidated`）；数组结果包装为 `{_outcome: "array", items: [...]}`。文本内容不变。按缓存 schema 校验的客户端（如 Claude Code）需重连一次
+- **写操作工具返回结构化结果**，如 `{dry_run: false, order_id, status: "cancelled"}`，不再是纯文本
+- **固定取值的参数发布枚举**，并接受相近写法（`"hk"` → `"HK"`）
+- **同一概念统一参数名**：`start_date` / `end_date`、`start_time` / `end_time`、`page_size`、`report_period`；旧参数名仍可用
+- **数量参数越界时截断而非拒绝**：超范围的 `limit` / `count` / `page_size` / `size` 会被截到上限并在数据后说明；被裁剪的结果带 `_truncated`
+- **错误返回新增 `error_reason` 和 `retryable`**；`error_code` 不变
+- **限流**：只读调用遇到限流会在 5 秒内带抖动重试最多 3 次，`finance_calendar` 自行控制请求间隔
+- **修复**：`fund_list` 按 `asset_class`、`currency`、`risk_level` 过滤；`industry_rank` 使用 `single_level` 时返回行业列表；`quant_run` 新增 `language`（`navi` 或 `pine`）；若干原本返回空结果或内部错误的调用改为直接拒绝并说明原因
+
+### [v0.19.1](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.19.1)
+
+- **`watchlist` 每只证券只列一次，支持服务端过滤和分页**：结果改为 `{groups[], securities[]{…, group_ids[]}, total, has_more, next_offset}`，不再是分组数组；新增 `group`、`market`、`fields`、`offset`、`limit` 参数，每次最多 150 只。依赖旧结构的提示词和 `_jq` 需更新
+- **`valuation_comparison` 最多比较 15 只同业**：超过 5 只时默认不返回历史（`history: true` 可开启），未知代码列在 `missing_symbols` 中，不再导致整个调用失败
+- **`news_detail` 不再重试已下架的文章**：返回 `error_code: news_not_found`、`recoverable: none`
+- **`deposits` 说明分页方式**：每页最多 20 条且无总数，`has_more` 为真时用 `page + 1` 继续
+
 ### [v0.19.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.19.0)
 
 - **长桥香港账户不再提供 `signals` 和 `signal_detail`**：账户渠道为 `lb`、`lb_hk` 或未指明渠道的 token，`tools/list` 中不再出现这两个工具，直接调用会在请求上游之前被拒绝，返回 `error_code: account_channel_restricted`、`recoverable: none`。其他账户和 `security_facts` 不受影响

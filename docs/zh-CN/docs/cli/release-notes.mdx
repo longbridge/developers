@@ -7,6 +7,12 @@ sidebar_icon: newspaper
 
 # Release Notes
 
+### [v0.34.1](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.34.1)
+
+- **时间条件单** — `order buy` / `order sell` 新增 `--delayed-until`（Unix 秒或带时区的 RFC3339 时间，最长 90 天），订单先挂起，到时自动提交。`order replace --delayed-until` 修改提交时间，传 `clear` 则立即提交；修改时须同时传订单的价格参数（`--price`，`MIT` 为 `--trigger-price`，`LIT` 两者都要）。详见[定时下单](/zh-CN/docs/cli/orders/order#定时下单)
+- **`order replace --trigger-price`** — 修改 `LIT` / `MIT` 订单的触发价
+- **撤单 / 改单预览显示订单类型和触发价**（订单有这两项时）
+
 ### [v0.34.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.34.0)
 
 - **长桥香港账户不再支持 `signals` 和 `signal`** — 账户渠道为 `lb`、`lb_hk`、未指明渠道或无法解析的 token，命令在发出请求前直接报错，`serve` 中对 `/v1/signals` 的原始 API 调用也会被拒绝。其他账户（新加坡、美国、模拟交易）和 `facts` 不受影响

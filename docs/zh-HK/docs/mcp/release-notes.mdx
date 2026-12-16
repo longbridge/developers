@@ -8,6 +8,30 @@ description: 'Longbridge MCP 服務每個版本的變化：新工具、問題修
 
 # 更新日誌
 
+### [v0.20.1](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.20.1)
+
+- **時間條件單**：`submit_order`、`submit_multileg_order`、`replace_order` 新增 `delayed_until`（Unix 秒或帶時區的 RFC3339 時間，最長 90 天），訂單先掛起（`DelayedNotReported`，`LIT` / `MIT` 為 `VarietiesNotReported`），到時自動提交。`replace_order` 可傳新的時間，或傳 `"clear"` 立即提交；修改時間須同時傳訂單的價格欄位（`price`，`MIT` 為 `trigger_price`，`LIT` 兩者都要），試運行時即校驗。預覽同時顯示 UTC 及交易所所在時區的時間，確認碼涵蓋提交時間。詳見[時間條件單](/zh-HK/docs/trade/order/submit#時間條件單)
+- **`invest_relation` 標題改為「對外持股」**：列出該標的所屬公司持股的上市公司；工具名不變
+- **私有賬戶類工具的 `openWorldHint` 改為 `false`**：賬戶、訂單、結單、自選股、價格提醒類工具；行情、內容及下單類保持 `true`。僅為提示，權限與確認流程不變
+
+### [v0.20.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.20.0)
+
+- **每個工具都發佈 `outputSchema`，每次成功調用都帶 `structuredContent`**：對象中的 `_outcome` 欄位標明分支（`data`、`array`、`jq`、`error`、`dry_run`、`unvalidated`）；數組結果包裝為 `{_outcome: "array", items: [...]}`。文本內容不變。按緩存 schema 校驗的客戶端（如 Claude Code）需重新連接一次
+- **寫操作工具返回結構化結果**，如 `{dry_run: false, order_id, status: "cancelled"}`，不再是純文本
+- **固定取值的參數發佈枚舉**，並接受相近寫法（`"hk"` → `"HK"`）
+- **同一概念統一參數名**：`start_date` / `end_date`、`start_time` / `end_time`、`page_size`、`report_period`；舊參數名仍可用
+- **數量參數越界時截斷而非拒絕**：超範圍的 `limit` / `count` / `page_size` / `size` 會被截至上限並在數據後說明；被裁剪的結果帶 `_truncated`
+- **錯誤返回新增 `error_reason` 及 `retryable`**；`error_code` 不變
+- **限流**：只讀調用遇到限流會在 5 秒內帶抖動重試最多 3 次，`finance_calendar` 自行控制請求間隔
+- **修復**：`fund_list` 按 `asset_class`、`currency`、`risk_level` 過濾；`industry_rank` 使用 `single_level` 時返回行業列表；`quant_run` 新增 `language`（`navi` 或 `pine`）；若干原本返回空結果或內部錯誤的調用改為直接拒絕並說明原因
+
+### [v0.19.1](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.19.1)
+
+- **`watchlist` 每隻證券只列一次，支援服務端過濾及分頁**：結果改為 `{groups[], securities[]{…, group_ids[]}, total, has_more, next_offset}`，不再是分組數組；新增 `group`、`market`、`fields`、`offset`、`limit` 參數，每次最多 150 隻。依賴舊結構的提示詞及 `_jq` 需更新
+- **`valuation_comparison` 最多比較 15 隻同業**：超過 5 隻時預設不返回歷史（`history: true` 可開啟），未知代碼列於 `missing_symbols`，不再導致整個調用失敗
+- **`news_detail` 不再重試已下架的文章**：返回 `error_code: news_not_found`、`recoverable: none`
+- **`deposits` 說明分頁方式**：每頁最多 20 條且無總數，`has_more` 為真時用 `page + 1` 繼續
+
 ### [v0.19.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.19.0)
 
 - **長橋香港賬戶不再提供 `signals` 和 `signal_detail`**：賬戶渠道為 `lb`、`lb_hk` 或未指明渠道的 token，`tools/list` 中不再出現這兩個工具，直接調用會在請求上游之前被拒絕，返回 `error_code: account_channel_restricted`、`recoverable: none`。其他賬戶和 `security_facts` 不受影響

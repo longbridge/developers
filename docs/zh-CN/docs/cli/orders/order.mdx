@@ -35,6 +35,18 @@ longbridge order buy TSLA.US 100 --price 250.00 --execute <CODE>
 
 将 `<CODE>` 替换为预览输出的确认码。
 
+### 定时下单
+
+```bash
+# 订单先挂起，到 12 月 16 日香港时间 09:30 自动提交（最长 90 天）
+longbridge order buy 700.HK 100 --price 400 --delayed-until 2026-12-16T09:30:00+08:00
+# 修改提交时间，或立即提交
+longbridge order replace 701276261045858304 --qty 100 --price 400 --delayed-until 2026-12-17T09:30:00+08:00
+longbridge order replace 701276261045858304 --qty 100 --price 400 --delayed-until clear
+```
+
+[时间条件单](/zh-CN/docs/trade/order/submit#时间条件单)在到达指定时间前保持 `DelayedNotReported` 状态。`--delayed-until` 接受 Unix 秒或带时区的 RFC3339 时间，支持 `LO`、`MO`、`LIT`、`MIT`，港股另支持 `ELO`。`replace` 带 `--delayed-until` 时须同时传 `--qty` 及订单的价格参数（限价单 `--price`，`MIT` 单 `--trigger-price`，`LIT` 单两者都传），只改时间时传当前值。购买力在下单时即校验，而非到达提交时间时。提交时间会显示在预览中并计入确认码；香港（AP）账户的 `order detail` 也会显示该时间。
+
 ### 撤销未成交委托
 
 ```bash
@@ -59,6 +71,7 @@ longbridge order replace 701276261045858304 --qty 5 --price 350.00
 | 选项 | 描述 | 默认值 |
 | ---- | ---- | ------ |
 | `--execute` | `buy`、`sell`、`cancel`、`replace` 预览输出的确认码；不带该参数则不发送任何请求 | — |
+| `--delayed-until` | `buy` / `sell`：订单先挂起，到该时间自动提交（Unix 秒或带时区的 RFC3339 时间，最长 90 天）。`replace`：新的提交时间，传 `clear` 则立即提交；须同时传订单的价格参数（`--price` / `--trigger-price`） | — |
 
 ## 权限要求
 

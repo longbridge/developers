@@ -7,6 +7,43 @@ sidebar_icon: newspaper
 description: 'Longbridge OpenAPI、CLI、MCP 與 SDK 的更新日誌，按時間倒序列出新增命令、接口、MCP 工具及其他變更。'
 ---
 
+## 2026-12-16
+
+### API
+
+- **[時間條件單](/zh-HK/docs/trade/order/submit#時間條件單)** — 下單與多腿下單支持傳入 `delayed_until`，訂單先進入監控（`DelayedNotReported`），到達指定時間（最長 90 天）後自動提交；可通過[改單](/zh-HK/docs/trade/order/replace)修改或清除提交時間，訂單查詢接口同步返回該字段
+
+### CLI v0.34.1
+
+- **[時間條件單](/zh-HK/docs/cli/orders/order#定時下單)** — `order buy` / `order sell` 新增 `--delayed-until`（Unix 秒或帶時區的 RFC3339 時間）；`order replace --delayed-until` 修改提交時間，傳 `clear` 則立即提交（`0`、`1` 與 API 含義一致）。預覽同時顯示 UTC 及輸入時所用時區的時間，提交時間計入確認碼，香港（AP）賬戶的 `order detail` 亦會顯示該時間
+- 完整內容見 [CLI 更新日誌](/zh-HK/docs/cli/release-notes)
+
+### MCP v0.20.1
+
+- **時間條件單** — `submit_order`、`submit_multileg_order`、`replace_order` 新增 `delayed_until` 參數（Unix 秒或帶時區的 RFC3339 時間；`replace_order` 亦可傳 `"clear"`，`0`、`1` 與 API 含義一致）。試運行預覽同時顯示 UTC 及交易所所在時區的時間，確認碼涵蓋提交時間
+- **`invest_relation` 標題改為「對外持股」**，**私有賬戶類工具的 `openWorldHint` 改為 `false`**；工具名、權限與確認流程不變
+- 完整內容見 [MCP 更新日誌](/zh-HK/docs/mcp/release-notes)
+
+## 2026-12-14
+
+### MCP v0.20.0
+
+- **每個工具都發佈 `outputSchema`，每次成功調用都帶 `structuredContent`**，其中 `_outcome` 欄位標明分支；數組結果包裝為 `{_outcome: "array", items: [...]}`。文本內容不變。按緩存 schema 校驗的客戶端（如 Claude Code）需重新連接一次
+- **寫操作工具返回結構化結果**，不再是純文本
+- **參數發佈枚舉並統一命名**：接受相近寫法，舊參數名仍可用
+- **數量參數越界時截斷而非拒絕**；錯誤返回新增 `error_reason` 及 `retryable`
+- **限流時自動重試**：5 秒內最多 3 次，`finance_calendar` 自行控制請求間隔
+- 完整內容見 [MCP 更新日誌](/zh-HK/docs/mcp/release-notes)
+
+## 2026-12-11
+
+### MCP v0.19.1
+
+- **`watchlist` 每隻證券只列一次，支援服務端過濾及分頁**：**結果結構有變化**，由分組數組改為 `{groups[], securities[], total, has_more, next_offset}`
+- **`valuation_comparison` 最多比較 15 隻同業**，單個未知代碼不再導致整個調用失敗
+- **`news_detail` 不再重試已下架的文章**
+- 完整內容見 [MCP 更新日誌](/zh-HK/docs/mcp/release-notes)
+
 ## 2026-12-05
 
 ### CLI v0.34.0
