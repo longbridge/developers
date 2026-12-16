@@ -171,7 +171,7 @@ describe('renderMarkdownExport · 整页组件', () => {
       expect(md).toContain(`(https://open.longbridge.com${links[locale]})`)
     }
     expect(renderMarkdownExport({ title: 'Pricing', body: '<Pricing />', locale: 'zh-CN' })).toContain(
-      '付费行情套餐请在[网页]'
+      '付费行情套餐请在 [网页]'
     )
   })
 

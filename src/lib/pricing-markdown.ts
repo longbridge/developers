@@ -20,8 +20,8 @@ const NOT_INCLUDED = '—'
 /** 付费套餐区块的替代句，`[]` 里的文字链接到本语言的网页价格页。 */
 const PAID_PLANS_NOTE: Record<Locale, (link: string) => string> = {
   en: (link) => `Paid market data plans are listed on the [web page](${link}) and are not available in every region.`,
-  'zh-CN': (link) => `付费行情套餐请在[网页](${link})上查看，部分地区不提供。`,
-  'zh-HK': (link) => `付費行情套餐請在[網頁](${link})上查看，部分地區不提供。`,
+  'zh-CN': (link) => `付费行情套餐请在 [网页](${link}) 上查看，部分地区不提供。`,
+  'zh-HK': (link) => `付費行情套餐請在 [網頁](${link}) 上查看，部分地區不提供。`,
 }
 
 /** 生成 `<Pricing />` 的 Markdown。 */
