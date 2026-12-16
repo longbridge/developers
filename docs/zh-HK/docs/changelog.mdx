@@ -21,6 +21,27 @@ description: 'Longbridge OpenAPI、CLI、MCP 與 SDK 的更新日誌，按時間
 ### MCP v0.20.1
 
 - **時間條件單** — `submit_order`、`submit_multileg_order`、`replace_order` 新增 `delayed_until` 參數（Unix 秒或帶時區的 RFC3339 時間；`replace_order` 亦可傳 `"clear"`，`0`、`1` 與 API 含義一致）。試運行預覽同時顯示 UTC 及交易所所在時區的時間，確認碼涵蓋提交時間
+- **`invest_relation` 標題改為「對外持股」**，**私有賬戶類工具的 `openWorldHint` 改為 `false`**；工具名、權限與確認流程不變
+- 完整內容見 [MCP 更新日誌](/zh-HK/docs/mcp/release-notes)
+
+## 2026-12-14
+
+### MCP v0.20.0
+
+- **每個工具都發佈 `outputSchema`，每次成功調用都帶 `structuredContent`**，其中 `_outcome` 欄位標明分支；數組結果包裝為 `{_outcome: "array", items: [...]}`。文本內容不變。按緩存 schema 校驗的客戶端（如 Claude Code）需重新連接一次
+- **寫操作工具返回結構化結果**，不再是純文本
+- **參數發佈枚舉並統一命名**：接受相近寫法，舊參數名仍可用
+- **數量參數越界時截斷而非拒絕**；錯誤返回新增 `error_reason` 及 `retryable`
+- **限流時自動重試**：5 秒內最多 3 次，`finance_calendar` 自行控制請求間隔
+- 完整內容見 [MCP 更新日誌](/zh-HK/docs/mcp/release-notes)
+
+## 2026-12-11
+
+### MCP v0.19.1
+
+- **`watchlist` 每隻證券只列一次，支援服務端過濾及分頁**：**結果結構有變化**，由分組數組改為 `{groups[], securities[], total, has_more, next_offset}`
+- **`valuation_comparison` 最多比較 15 隻同業**，單個未知代碼不再導致整個調用失敗
+- **`news_detail` 不再重試已下架的文章**
 - 完整內容見 [MCP 更新日誌](/zh-HK/docs/mcp/release-notes)
 
 ## 2026-12-05

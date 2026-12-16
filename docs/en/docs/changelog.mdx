@@ -21,6 +21,27 @@ description: 'Release notes for Longbridge OpenAPI, CLI, MCP and SDKs, newest fi
 ### MCP v0.20.1
 
 - **Time-condition orders** — `submit_order`, `submit_multileg_order` and `replace_order` take `delayed_until` (Unix seconds or an RFC3339 time with an offset; `replace_order` also takes `"clear"`, and `0` / `1` work as in the API). The dry-run preview shows the time in UTC and in the exchange's time zone, and the confirmation code covers it
+- **`invest_relation` is titled Company Equity Holdings**, and **`openWorldHint` is `false` on private-account tools**; tool names, permissions and confirmation are unchanged
+- See the [MCP release notes](/docs/mcp/release-notes) for the full list
+
+## 2026-12-14
+
+### MCP v0.20.0
+
+- **Every tool publishes an `outputSchema`, and every successful call carries `structuredContent`** with an `_outcome` field naming its branch; an array response comes as `{_outcome: "array", items: [...]}`. The text content is unchanged. Clients that validate against a cached schema (such as Claude Code) need one reconnect
+- **Write tools return a structured result** instead of plain text
+- **Enums and one parameter name per concept** — near-miss spellings are accepted, and older parameter names keep working
+- **Sizes are clamped, not refused**; error envelopes add `error_reason` and `retryable`
+- **Rate-limited calls are retried** up to 3 times within 5 s, and `finance_calendar` paces its own requests
+- See the [MCP release notes](/docs/mcp/release-notes) for the full list
+
+## 2026-12-11
+
+### MCP v0.19.1
+
+- **`watchlist` lists each security once, filters on the server and pages** — **the result shape changes** from a top-level array of groups to `{groups[], securities[], total, has_more, next_offset}`
+- **`valuation_comparison` compares up to 15 peers**, and an unknown symbol no longer fails the whole call
+- **`news_detail` stops retrying an article that is gone**
 - See the [MCP release notes](/docs/mcp/release-notes) for the full list
 
 ## 2026-12-05
