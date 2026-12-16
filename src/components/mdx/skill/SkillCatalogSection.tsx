@@ -1,21 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react'
 import type { Locale } from '@longbridge/openapi-utils'
-import { siteHostname } from './shared'
+import { siteHostname, skillInstallCmd } from './shared'
 import type { SkillEntry } from '../skill-catalog/types'
-import { augmentLocale } from '../skill-catalog/augment'
-import { locale as _enLocale } from '../skill-catalog/en'
-import { locale as _zhCNLocale } from '../skill-catalog/zh-CN'
-import { locale as _zhHKLocale } from '../skill-catalog/zh-HK'
+import { catalogLocaleFor } from '../skill-catalog'
 
 // 1:1 port of the legacy VitePress `Skill.vue` Skill Catalog section
 // (template 1665–1849) plus the skill-detail modal (template 2113–2356);
 // state/logic from the script (1191–1345). Copy `LOCALE.<locale>.catalog`
 // (en 64–89, zh-CN 192–217, zh-HK 445–470).
-
-// Legacy script 12–14.
-const enLocale = augmentLocale(_enLocale)
-const zhCNLocale = augmentLocale(_zhCNLocale)
-const zhHKLocale = augmentLocale(_zhHKLocale)
 
 const LOCALE = {
   en: {
@@ -144,9 +136,7 @@ export function SkillCatalogSection({ locale }: { locale: Locale }) {
   const content = LOCALE[locale as keyof typeof LOCALE] ?? LOCALE.en
 
   // Legacy computed 1191–1196.
-  const isEN = locale === 'en' || (locale as string) === 'en-US'
-  const isHK = locale === 'zh-HK'
-  const catalogLocale = useMemo(() => (isEN ? enLocale : isHK ? zhHKLocale : zhCNLocale), [isEN, isHK])
+  const catalogLocale = catalogLocaleFor(locale)
 
   // Legacy refs 1209–1216.
   const [activeCatalogCat, setActiveCatalogCat] = useState('all')
@@ -191,7 +181,7 @@ export function SkillCatalogSection({ locale }: { locale: Locale }) {
     return {
       cli: {
         label: 'CLI',
-        cmd: `npx skills add longbridge/skills -g --skill ${pkg}`,
+        cmd: skillInstallCmd(pkg),
         uninstall: `npx skills remove ${pkg} -g`,
         upgrade: `npx skills update ${pkg} -g`,
         verify: `npx skills list | grep ${pkg}`,
@@ -729,3 +719,5 @@ export function SkillCatalogSection({ locale }: { locale: Locale }) {
     </>
   )
 }
+
+export { LOCALE as SKILL_CATALOG_COPY }

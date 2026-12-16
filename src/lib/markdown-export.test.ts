@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { hasH1, parseAttrs, renderMarkdownExport } from './markdown-export'
 import type { McpToolsPayload } from './mcp-tools-markdown'
+import { PRICING_COPY } from '../components/mdx/Pricing'
 
 describe('renderMarkdownExport', () => {
   it('正文没有一级标题时，开头补 frontmatter title；命令行块里的 # 注释不算标题', () => {
@@ -114,6 +115,73 @@ describe('renderMarkdownExport · McpTools', () => {
     expect(renderMarkdownExport({ title: 'Tools', body, locale: 'en', mcpTools: { tools: [] } })).toBe(body)
     const inline = '# Style\n\nUse `<McpTools />` here.\n'
     expect(renderMarkdownExport({ title: 'Style', body: inline, locale: 'en', mcpTools: MCP_TOOLS })).toBe(inline)
+  })
+})
+
+describe('renderMarkdownExport · 整页组件', () => {
+  const sizeOf = (text: string) => new TextEncoder().encode(text).length
+
+  it('Skill 展开成简介、Skill 目录、能力清单和安装方式，三种语言都超过 2 KB', () => {
+    for (const locale of ['en', 'zh-CN', 'zh-HK'] as const) {
+      const md = renderMarkdownExport({ title: 'Skill', body: '<Skill />', locale })
+      expect(md).not.toContain('<Skill')
+      expect(sizeOf(md)).toBeGreaterThan(2048)
+      expect(md).toContain('npx skills add longbridge/skills -g --skill longbridge-market-data')
+      expect(md).toContain('https://open.longbridge.com/skill/longbridge-all.zip')
+    }
+    const en = renderMarkdownExport({ title: 'Skill', body: '<Skill />', locale: 'en' })
+    expect(en.split('\n')[0]).toBe('# Skill')
+    // 13 个 Skill 各一节，带示例提问
+    expect(en.match(/^### /gm)!.length).toBeGreaterThanOrEqual(13)
+    expect(en).toContain('### Market Data')
+    expect(en).toContain('Example prompt: ')
+    // 文案里的 HTML 链接转成 Markdown 链接
+    expect(en).toContain('[screen stocks](https://longbridge.com/en/screener)')
+    expect(en).not.toMatch(/<a\b/)
+    const zhHK = renderMarkdownExport({ title: 'Skill', body: '<Skill />', locale: 'zh-HK' })
+    expect(zhHK).toContain('即時行情數據')
+  })
+
+  it('Pricing 展开成免费项、套餐、功能对比表和常见问题，三种语言都超过 2 KB', () => {
+    for (const locale of ['en', 'zh-CN', 'zh-HK'] as const) {
+      const md = renderMarkdownExport({ title: 'Pricing', body: '<Pricing />', locale })
+      expect(md).not.toContain('<Pricing')
+      expect(sizeOf(md)).toBeGreaterThan(2048)
+    }
+    const en = renderMarkdownExport({ title: 'Pricing', body: '<Pricing />', locale: 'en' })
+    expect(en).toContain('| | US LV1 (Free) | OPRA (Paid) | HK LV1 (Free (promo)) | HK LV2 (Paid) | CN LV1 (Free (promo)) |')
+    // 「Basic APIs」所有档位都有；「Broker queue (HK)」只有 HK LV2
+    expect(en).toContain('| Basic APIs | ✓ | ✓ | ✓ | ✓ | ✓ |')
+    expect(en).toContain('| Broker queue (HK) | — | — | — | ✓ | — |')
+    // 对比表单元格里的换行压成一行
+    expect(en).toContain('| CN A-shares real-time (China mainland IP only; other regions: 15-min delay) |')
+    expect(en).toContain('### Can I cancel anytime?')
+  })
+
+  it('Pricing 的付费套餐区块网页对美国用户隐藏，Markdown 不写套餐和开通说明，只留一句指向网页', () => {
+    const links = { en: '/pricing', 'zh-CN': '/zh-CN/pricing', 'zh-HK': '/zh-HK/pricing' } as const
+    for (const locale of ['en', 'zh-CN', 'zh-HK'] as const) {
+      const md = renderMarkdownExport({ title: 'Pricing', body: '<Pricing />', locale })
+      const copy = PRICING_COPY[locale]
+      for (const plan of copy.plan.items) {
+        expect(md).not.toContain(plan.name)
+        expect(md).not.toContain(plan.tagline)
+      }
+      expect(md).not.toContain(`## ${copy.realtime.title}`)
+      expect(md).toContain(`(https://open.longbridge.com${links[locale]})`)
+    }
+    expect(renderMarkdownExport({ title: 'Pricing', body: '<Pricing />', locale: 'zh-CN' })).toContain(
+      '付费行情套餐请在 [网页]'
+    )
+  })
+
+  it('SDK 页头组件去掉，带 description 时留下说明；代码块里的整页组件原样保留', () => {
+    expect(renderMarkdownExport({ title: 'SDK', body: '<SDK />\n\nBody', locale: 'en' })).toBe('# SDK\n\nBody')
+    expect(renderMarkdownExport({ body: '<SDK description="Multi-language SDKs" />', locale: 'en' })).toBe(
+      'Multi-language SDKs'
+    )
+    const fenced = '```mdx\n<Skill />\n<Pricing />\n```'
+    expect(renderMarkdownExport({ body: fenced, locale: 'en' })).toBe(fenced)
   })
 })
 

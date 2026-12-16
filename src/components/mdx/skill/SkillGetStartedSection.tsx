@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Locale } from '@longbridge/openapi-utils'
-import { localePfx, siteHostname } from './shared'
+import { SKILLS_INSTALL_ALL_CMD, SKILLS_REPO_URL, SKILLS_SH_URL, localePfx, siteHostname } from './shared'
 
 // 1:1 port of the legacy VitePress `Skill.vue` "Get started" section
 // (template lines 1951–2107). Copy below is the `getstarted` slice of the
@@ -257,7 +257,7 @@ export function SkillGetStartedSection({ locale }: { locale: Locale }) {
             </p>
             <div className="skill-getstarted-cmd">
               <code>
-                <span style={{ color: 'var(--lb-brand)' }}>$</span> npx skills add longbridge/skills -g
+                <span style={{ color: 'var(--lb-brand)' }}>$</span> {SKILLS_INSTALL_ALL_CMD}
               </code>
             </div>
           </div>
@@ -265,11 +265,11 @@ export function SkillGetStartedSection({ locale }: { locale: Locale }) {
 
         <div className="skill-getstarted-foot">
           {t.footer.also}{' '}
-          <a href="https://www.skills.sh/longbridge/skills" target="_blank">
+          <a href={SKILLS_SH_URL} target="_blank">
             skills.sh
           </a>{' '}
           {t.footer.and}{' '}
-          <a href="https://github.com/longbridge/skills" target="_blank">
+          <a href={SKILLS_REPO_URL} target="_blank">
             GitHub
           </a>
           .{' '}
@@ -295,3 +295,5 @@ export function SkillGetStartedSection({ locale }: { locale: Locale }) {
     </section>
   )
 }
+
+export { LOCALE as SKILL_GET_STARTED_COPY }

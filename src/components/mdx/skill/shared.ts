@@ -21,3 +21,14 @@ export function localePfx(locale: Locale): string {
   if (locale === 'zh-HK') return '/zh-HK'
   return ''
 }
+
+export const SKILLS_REPO_URL = 'https://github.com/longbridge/skills'
+export const SKILLS_SH_URL = 'https://www.skills.sh/longbridge/skills'
+
+/** Installs every Longbridge Skill globally (Get started card, Markdown twin). */
+export const SKILLS_INSTALL_ALL_CMD = 'npx skills add longbridge/skills -g'
+
+/** Installs a single Skill (catalog modal CLI tab, Markdown twin). */
+export function skillInstallCmd(pkg: string): string {
+  return `${SKILLS_INSTALL_ALL_CMD} --skill ${pkg}`
+}

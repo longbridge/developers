@@ -214,17 +214,28 @@ const CAP_REFERENCE = [
   },
 ]
 
-export function SkillCapSection({ locale }: { locale: Locale }) {
-  // Legacy `content` computed (1122): unknown locale falls back to en.
-  const content = LOCALE[locale] ?? LOCALE.en
+/** Section copy for a locale; unknown locale falls back to en (legacy `content` computed, 1122). */
+export function capCopyFor(locale: Locale): CapLocale {
+  return LOCALE[locale] ?? LOCALE.en
+}
 
-  // Legacy `capGroups` computed (1132–1139): label from `cap[tKey]`, items from
-  // the locale's `capItems[tKey]` when present, else the English CAP_REFERENCE.
-  const capGroups = CAP_REFERENCE.map((g) => ({
+/**
+ * Legacy `capGroups` computed (1132–1139): label from `cap[tKey]`, items from
+ * the locale's `capItems[tKey]` when present, else the English CAP_REFERENCE.
+ * Shared with the page's Markdown twin (src/lib/skill-markdown.ts).
+ */
+export function capGroupsFor(locale: Locale): { tKey: string; label: string; items: string[] }[] {
+  const content = capCopyFor(locale)
+  return CAP_REFERENCE.map((g) => ({
     ...g,
     label: content.cap[g.tKey] ?? g.tKey,
     items: content.capItems?.[g.tKey] ?? g.items,
   }))
+}
+
+export function SkillCapSection({ locale }: { locale: Locale }) {
+  const content = capCopyFor(locale)
+  const capGroups = capGroupsFor(locale)
 
   return (
     <section className="section">
