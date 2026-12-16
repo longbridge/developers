@@ -8,6 +8,12 @@ description: 'Longbridge MCP 服务每个版本的变化：新工具、问题修
 
 # 更新日志
 
+### [v0.20.1](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.20.1)
+
+- **时间条件单**：`submit_order`、`submit_multileg_order`、`replace_order` 新增 `delayed_until`（Unix 秒或带时区的 RFC3339 时间，最长 90 天），订单先挂起（`DelayedNotReported`，`LIT` / `MIT` 为 `VarietiesNotReported`），到时自动提交。`replace_order` 可传新的时间，或传 `"clear"` 立即提交；修改时间须同时传订单的价格字段（`price`，`MIT` 为 `trigger_price`，`LIT` 两者都要），试运行时即校验。预览同时显示 UTC 和交易所所在时区的时间，确认码覆盖提交时间。详见[时间条件单](/zh-CN/docs/trade/order/submit#时间条件单)
+- **`invest_relation` 标题改为「对外持股」**：列出该标的所属公司持股的上市公司；工具名不变
+- **私有账户类工具的 `openWorldHint` 改为 `false`**：账户、订单、对账单、自选股、价格提醒类工具；行情、内容和下单类保持 `true`。仅为提示，权限与确认流程不变
+
 ### [v0.19.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.19.0)
 
 - **长桥香港账户不再提供 `signals` 和 `signal_detail`**：账户渠道为 `lb`、`lb_hk` 或未指明渠道的 token，`tools/list` 中不再出现这两个工具，直接调用会在请求上游之前被拒绝，返回 `error_code: account_channel_restricted`、`recoverable: none`。其他账户和 `security_facts` 不受影响

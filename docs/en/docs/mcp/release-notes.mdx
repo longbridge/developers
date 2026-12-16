@@ -8,6 +8,12 @@ description: 'What changed in each Longbridge MCP server release: new tools, fix
 
 # Release Notes
 
+### [v0.20.1](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.20.1)
+
+- **Time-condition orders** — `submit_order`, `submit_multileg_order` and `replace_order` take `delayed_until` (Unix seconds or an RFC3339 time with an offset, up to 90 days ahead): the order is held (`DelayedNotReported`, or `VarietiesNotReported` for `LIT` / `MIT`) and submitted at that time. `replace_order` takes a new time, or `"clear"` to submit it now; a time change also needs the order's price fields (`price`, `trigger_price` for `MIT`, both for `LIT`), which the dry run checks. The preview shows the time in UTC and in the exchange's time zone, and the confirmation code covers it. See [Time-condition orders](/docs/trade/order/submit#time-condition-orders)
+- **`invest_relation` is titled Company Equity Holdings** — it lists the companies a symbol's company holds stakes in; the tool name is unchanged
+- **`openWorldHint` is `false` on private-account tools** — the account, order, statement, watchlist and price-alert tools; market data, content and order execution keep `true`. Hints only: no permission or confirmation changes
+
 ### [v0.19.0](https://github.com/longbridge/longbridge-mcp/releases/tag/v0.19.0)
 
 - **`signals` and `signal_detail` are hidden from Longbridge Hong Kong accounts** — a token whose account channel is `lb` or `lb_hk`, or that names none. They are left out of `tools/list`, and a direct call is refused before any upstream request with `error_code: account_channel_restricted` and `recoverable: none`. Other accounts and `security_facts` are unaffected

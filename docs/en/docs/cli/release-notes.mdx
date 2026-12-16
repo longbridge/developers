@@ -7,6 +7,12 @@ sidebar_icon: newspaper
 
 # Release Notes
 
+### [v0.34.1](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.34.1)
+
+- **Time-condition orders** — `order buy` / `order sell` take `--delayed-until` (Unix seconds or an RFC3339 time with an offset, up to 90 days ahead): the order is held and submitted at that time. `order replace --delayed-until` changes the time, or `clear` submits it now; with it, pass the order's price flags (`--price`, `--trigger-price` for `MIT`, both for `LIT`). See [Schedule an order](/docs/cli/orders/order#schedule-an-order)
+- **`order replace --trigger-price`** — changes an `LIT` / `MIT` order's trigger price
+- **The cancel / replace preview shows the order type and trigger price** when the order has them
+
 ### [v0.34.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.34.0)
 
 - **`signals` and `signal` are not available for Longbridge Hong Kong accounts** — a token whose account channel is `lb` or `lb_hk`, names none, or cannot be decoded. They fail before any request is sent, and `serve`'s raw API calls to `/v1/signals` are refused too. Other accounts (SG, US, paper trading) and `facts` are unaffected
