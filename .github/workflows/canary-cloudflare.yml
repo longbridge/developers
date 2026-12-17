@@ -116,6 +116,11 @@ jobs:
 
           exit $fail
 
+      # canary 只对白名单 IP 开放，IP 校验在 Function 里做（functions/[[path]].ts 的
+      # IP_ALLOWLIST）。exclude 里的静态资源不经过 Function，这里清空让全站都过校验。
+      - name: Route all requests through Function
+        run: echo '{"version":1,"include":["/*"],"exclude":[]}' > dist/_routes.json
+
       - name: Ensure Pages project exists
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -130,6 +135,18 @@ jobs:
           echo "$out" | tail -5
           echo "(exit=$code；非 0 若是「already exists」属正常，其余看上面输出)"
           exit 0
+
+      # IP 白名单只存在 GitHub secret 里（本仓库公开，名单不能进代码），每次部署前
+      # 同步成 Pages 的加密变量，Function 从 env.CANARY_ALLOWED_IPS 读。缺了就失败，
+      # 否则部署出去 canary 会全站 403。
+      - name: Sync IP allowlist to Pages secret
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ env.CF_ACCOUNT_ID }}
+          CANARY_ALLOWED_IPS: ${{ secrets.CANARY_ALLOWED_IPS }}
+        run: |
+          [ -n "$CANARY_ALLOWED_IPS" ] || { echo "::error::缺少 GitHub secret CANARY_ALLOWED_IPS"; exit 1; }
+          printf '%s' "$CANARY_ALLOWED_IPS" | npx --yes wrangler@3 pages secret put CANARY_ALLOWED_IPS --project-name="$CF_PROJECT"
 
       - name: Deploy to Cloudflare Pages
         id: deploy
