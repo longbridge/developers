@@ -99,7 +99,7 @@ Each entry in `list[]` has:
 
 Only the fields above are returned, and fields with no value are omitted from the JSON — they are not printed as `null` or an empty string. For example, old records carry no `fee` at all.
 
-`total` is the number of matching records. `has_more` is `true` when a full page came back — ask for the next page. An estimated processing time and back-office remarks are not available.
+`total` is the number of matching records. `has_more` is `true` when a full page came back — ask for the next page. For one withdrawal's notes, progress steps and expected arrival, use [`withdrawal-detail`](./withdrawal-detail).
 
 ## Requirements
 

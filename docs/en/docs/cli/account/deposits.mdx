@@ -115,7 +115,7 @@ Each entry in `items[]` has:
 
 Only the fields above are returned, and fields with no value are omitted from the JSON — they are not printed as `null` or an empty string (for example, `reference_no` is absent when the deposit has none).
 
-`has_more` is `true` when a full page (of the page size actually sent, at most 20) came back — ask for the next page. There is no reliable total count, so the output has no `total`. Receipt images are never printed, only their count.
+`has_more` is `true` when a full page (of the page size actually sent, at most 20) came back — ask for the next page. There is no reliable total count, so the output has no `total`. Receipt images are never printed, only their count. For why one deposit was rejected or is held, use [`deposit-detail`](./deposit-detail).
 
 ## Requirements
 
