@@ -55,11 +55,11 @@ longbridge withdrawal-detail 2000000 --format json
   "can_edit_card": false,
   "can_edit_address": false,
   "progress": [
-    { "title": "提交申請", "done": true, "state": 1, "time": "2026-04-28T09:12:31+08:00" },
-    { "title": "審核中", "done": true, "state": 1, "time": "2026-04-28T09:30:05+08:00" },
+    { "title": "提交申請", "reached": true, "state": 1, "time": "2026-04-28T09:12:31+08:00" },
+    { "title": "審核中", "reached": true, "state": 1, "time": "2026-04-28T09:30:05+08:00" },
     {
       "title": "已匯出",
-      "done": false,
+      "reached": false,
       "state": 0,
       "estimate_time": "2026-04-29T18:00:00+08:00",
       "estimate_desc": "1 個工作日"
@@ -83,7 +83,7 @@ longbridge withdrawal-detail 2000000 --format json
 | `payment_method` | 付款方式 |
 | `bank_name`、`bank_name_en`、`bank_account`、`swift_code` | 收款銀行、賬號（尾號 4 位）和 SWIFT 代碼。不返回收款人姓名和地址 |
 | `can_edit_card`、`can_edit_address` | 是否還能更換收款卡或修改收款地址 |
-| `progress[]` | 按順序列出的處理進度：`{title, desc, done, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`。環節已發生時 `done` 為 `true`，並帶有 `time`；`done` 為 `false` 的環節改為給出預計時間 |
+| `progress[]` | 按順序列出的處理進度：`{title, desc, reached, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`。出金已到達該環節時 `reached` 為 `true`，並帶有 `time`，但這不代表該環節已完成；`reached` 為 `false` 的環節改為給出預計時間 |
 
 沒有值的字段不會出現在輸出中。
 

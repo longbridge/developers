@@ -55,11 +55,11 @@ longbridge withdrawal-detail 2000000 --format json
   "can_edit_card": false,
   "can_edit_address": false,
   "progress": [
-    { "title": "Submitted", "done": true, "state": 1, "time": "2026-04-28T09:12:31+08:00" },
-    { "title": "Under review", "done": true, "state": 1, "time": "2026-04-28T09:30:05+08:00" },
+    { "title": "Submitted", "reached": true, "state": 1, "time": "2026-04-28T09:12:31+08:00" },
+    { "title": "Under review", "reached": true, "state": 1, "time": "2026-04-28T09:30:05+08:00" },
     {
       "title": "Remitted",
-      "done": false,
+      "reached": false,
       "state": 0,
       "estimate_time": "2026-04-29T18:00:00+08:00",
       "estimate_desc": "1 business day"
@@ -83,7 +83,7 @@ Example values are illustrative.
 | `payment_method` | Payment method |
 | `bank_name`, `bank_name_en`, `bank_account`, `swift_code` | Receiving bank, account (last 4 digits) and SWIFT code. The payee's name and address are not returned |
 | `can_edit_card`, `can_edit_address` | Whether the receiving card or the payee address can still be changed |
-| `progress[]` | Progress steps in order: `{title, desc, done, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`. `done` is `true` once the step has happened (it then has a `time`); a step with `done: false` has an estimate instead |
+| `progress[]` | Progress steps in order: `{title, desc, reached, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`. `reached` is `true` once the withdrawal has got to the step (it then has a `time`) — this does not mean the step has finished; a step with `reached: false` has an estimate instead |
 
 Fields with no value are omitted.
 

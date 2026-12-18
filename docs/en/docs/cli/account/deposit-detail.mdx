@@ -80,14 +80,14 @@ Example values are illustrative.
 | `fee` | Fee |
 | `state`, `state_code`, `state_label` | Status text, raw state code and label (`processing` / `credited` / `failed` / `cancelled` / `invalidated` / `rejected`) |
 | `sub_state_code` | Sub-state code |
-| `remark` | The reviewer's note, for example why the deposit was rejected. Present only when it may be shown to you and the deposit was not credited — the same rule as the Longbridge app |
+| `remark` | The reviewer's note, for example why the deposit was rejected. Present only when it may be shown to you and the deposit was not credited — the same rule as the Longbridge app. When it is absent, check the app or contact customer service for the reason |
 | `bank_operation_type_name` | Deposit method, e.g. eDDA, FPS, bank transfer |
 | `can_cancel` | Whether the deposit can still be cancelled |
 | `receiving_bank_name`, `receiving_bank_account`, `receiving_account_name` | Longbridge's receiving bank, account (last 4 digits) and account holder |
 | `fps_account` | FPS account to pay to |
 | `paying_bank_name`, `paying_bank_account`, `paying_bank_swift_code` | Your paying bank, account (last 4 digits) and SWIFT code |
 | `voucher_count` | Number of receipts uploaded |
-| `modify_fields`, `modify_template` | Fields you are asked to correct, and the message of the request |
+| `modify_fields` | Fields you are asked to correct |
 
 Fields with no value are omitted. Receipt images are never printed, only their count.
 

@@ -80,14 +80,14 @@ longbridge deposit-detail 1000000 --format json
 | `fee` | 手续费 |
 | `state`、`state_code`、`state_label` | 状态文字、原始状态码及其标签（`processing` / `credited` / `failed` / `cancelled` / `invalidated` / `rejected`） |
 | `sub_state_code` | 子状态码 |
-| `remark` | 审核备注，例如入金被驳回的原因。仅在允许向你展示且入金未到账时返回，规则与长桥 App 一致 |
+| `remark` | 审核备注，例如入金被驳回的原因。仅在允许向你展示且入金未到账时返回，规则与长桥 App 一致。没有备注时，请在 App 中查看或联系客服了解原因 |
 | `bank_operation_type_name` | 入金方式，如 eDDA、FPS、银行转账 |
 | `can_cancel` | 是否还能撤销 |
 | `receiving_bank_name`、`receiving_bank_account`、`receiving_account_name` | 长桥收款银行、账号（尾号 4 位）和户名 |
 | `fps_account` | 转数快收款账号 |
 | `paying_bank_name`、`paying_bank_account`、`paying_bank_swift_code` | 你的付款银行、账号（尾号 4 位）和 SWIFT 代码 |
 | `voucher_count` | 已上传的凭证张数 |
-| `modify_fields`、`modify_template` | 要求你修改的字段，以及修改请求的说明 |
+| `modify_fields` | 要求你修改的字段 |
 
 没有值的字段不会出现在输出中。凭证图片不会输出，只返回张数。
 
