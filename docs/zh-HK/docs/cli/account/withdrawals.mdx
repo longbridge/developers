@@ -99,7 +99,7 @@ longbridge withdrawals --page 2 --count 50
 
 只返回上述字段；沒有值的字段不會出現在 JSON 中，而不是輸出為 `null` 或空字符串。例如舊記錄完全沒有 `fee` 字段。
 
-`total` 為符合條件的記錄數。`has_more` 為 `true` 表示返回了滿頁，可繼續取下一頁。不含預計處理時間和後台備註。
+`total` 為符合條件的記錄數。`has_more` 為 `true` 表示返回了滿頁，可繼續取下一頁。單筆出金的備註、處理進度和預計到賬時間請用 [`withdrawal-detail`](./withdrawal-detail)。
 
 ## 權限要求
 

@@ -1,0 +1,96 @@
+---
+title: 'withdrawal-detail'
+sidebar_label: 'withdrawal-detail'
+sidebar_position: 21.5
+---
+
+# longbridge withdrawal-detail
+
+查看单笔出金的详情：长桥的备注、当前处理环节和预计到账时间。这些信息在 [`withdrawals`](./withdrawals) 列表里都没有。
+
+:::info 仅支持香港（AP）账户
+此命令读取 AP（香港）数据中心的数据。美国账户执行时会返回错误，提示该命令在美国数据中心不可用；美国没有对应的命令，重试也不会成功。输出中的时间均为香港时间（+08:00）。
+:::
+
+## 基本用法
+
+```bash
+longbridge withdrawal-detail 2000000
+```
+
+参数是 [`longbridge withdrawals`](./withdrawals) 返回的出金 `id`，必须是数字；其他值会在发送请求前被拒绝。
+
+表格先列出各字段，再列出收款地址和处理进度：
+
+```
+Progress:
+| step     | description | time                      |
+|----------|-------------|---------------------------|
+| 提交申请 |             | 2026-04-28 09:12          |
+| 审核中   |             | 2026-04-28 09:30          |
+| 已汇出   | 1 个工作日  | expected 2026-04-29 18:00 |
+```
+
+## 示例
+
+```bash
+longbridge withdrawals
+longbridge withdrawal-detail 2000000 --format json
+```
+
+```json
+{
+  "id": "2000000",
+  "created_at": "2026-04-28T09:12:31+08:00",
+  "currency": "HKD",
+  "amount": "5000.00",
+  "fee": "0",
+  "state": 1,
+  "state_label": "processing",
+  "state_description": "处理中",
+  "admin_remark": "预计下一个工作日内到账",
+  "bank_name": "中国银行（香港）",
+  "bank_account": "****8901",
+  "swift_code": "BKCHHKHH",
+  "payee_address": {
+    "city": "Hong Kong",
+    "country": "HK"
+  },
+  "can_edit_card": false,
+  "can_edit_address": false,
+  "progress": [
+    { "title": "提交申请", "state": 1, "time": "2026-04-28T09:12:31+08:00" },
+    { "title": "审核中", "state": 1, "time": "2026-04-28T09:30:05+08:00" },
+    {
+      "title": "已汇出",
+      "state": 0,
+      "estimate_time": "2026-04-29T18:00:00+08:00",
+      "estimate_desc": "1 个工作日"
+    }
+  ]
+}
+```
+
+示例值仅供参考。
+
+## 输出字段
+
+| 字段 | 说明 |
+| --- | --- |
+| `id`、`order_id` | 出金 id 和订单号 |
+| `created_at`、`updated_at` | 申请时间和最后更新时间 |
+| `currency`、`amount`、`fee`、`mmf_fee` | 申请金额、手续费和货币基金费用。金额为十进制字符串 |
+| `state`、`state_label`、`state_description` | 原始状态码、状态标签，以及 App 上显示的状态文字 |
+| `admin_remark` | 长桥对这笔出金的备注，与 App 上显示的一致 |
+| `statement_remark` | 结单上的备注，与 App 上显示的一致 |
+| `payment_method` | 付款方式 |
+| `bank_name`、`bank_name_en`、`bank_account`、`bank_account_name`、`swift_code` | 收款银行、账号（尾号 4 位）、户名和 SWIFT 代码 |
+| `payee_address` | `{address, building, street, city, state, country, postcode}` |
+| `can_edit_card`、`can_edit_address` | 是否还能更换收款卡或修改收款地址 |
+| `progress[]` | 按顺序列出的处理进度：`{title, desc, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`。尚未发生的环节没有 `time`，改为给出预计时间 |
+
+没有值的字段不会出现在输出中。
+
+## 权限要求
+
+需要 OAuth 账户权限。参见[账户权限设置](/zh-CN/docs/trade/trade-overview)。

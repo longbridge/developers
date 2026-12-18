@@ -1,0 +1,96 @@
+---
+title: 'withdrawal-detail'
+sidebar_label: 'withdrawal-detail'
+sidebar_position: 21.5
+---
+
+# longbridge withdrawal-detail
+
+Show one withdrawal's details: Longbridge's note on it, where it is in processing, and when it is expected to arrive. The [`withdrawals`](./withdrawals) list has none of these.
+
+:::info Hong Kong (AP) accounts only
+This command reads data from the AP (Hong Kong) data center. A US account gets an error saying the command is not available for accounts in the US data center; there is no US equivalent, so do not retry. All times in the output are Hong Kong time (+08:00).
+:::
+
+## Basic Usage
+
+```bash
+longbridge withdrawal-detail 2000000
+```
+
+The argument is a withdrawal `id` from [`longbridge withdrawals`](./withdrawals). It must be the numeric id; anything else is rejected before a request is sent.
+
+The table lists the fields, then the payee address and the progress steps:
+
+```
+Progress:
+| step         | description       | time                      |
+|--------------|-------------------|---------------------------|
+| Submitted    |                   | 2026-04-28 09:12          |
+| Under review |                   | 2026-04-28 09:30          |
+| Remitted     | 1 business day    | expected 2026-04-29 18:00 |
+```
+
+## Examples
+
+```bash
+longbridge withdrawals
+longbridge withdrawal-detail 2000000 --format json
+```
+
+```json
+{
+  "id": "2000000",
+  "created_at": "2026-04-28T09:12:31+08:00",
+  "currency": "HKD",
+  "amount": "5000.00",
+  "fee": "0",
+  "state": 1,
+  "state_label": "processing",
+  "state_description": "Processing",
+  "admin_remark": "Expected to arrive by the end of the next business day",
+  "bank_name": "Bank of China (Hong Kong)",
+  "bank_account": "****8901",
+  "swift_code": "BKCHHKHH",
+  "payee_address": {
+    "city": "Hong Kong",
+    "country": "HK"
+  },
+  "can_edit_card": false,
+  "can_edit_address": false,
+  "progress": [
+    { "title": "Submitted", "state": 1, "time": "2026-04-28T09:12:31+08:00" },
+    { "title": "Under review", "state": 1, "time": "2026-04-28T09:30:05+08:00" },
+    {
+      "title": "Remitted",
+      "state": 0,
+      "estimate_time": "2026-04-29T18:00:00+08:00",
+      "estimate_desc": "1 business day"
+    }
+  ]
+}
+```
+
+Example values are illustrative.
+
+## Output fields
+
+| Field | Description |
+| --- | --- |
+| `id`, `order_id` | Withdrawal id and order id |
+| `created_at`, `updated_at` | When the withdrawal was applied for and last updated |
+| `currency`, `amount`, `fee`, `mmf_fee` | Amount applied for, fee and money-market fund fee. Amounts are decimal strings |
+| `state`, `state_label`, `state_description` | Raw state code, its label, and the status text as the app shows it |
+| `admin_remark` | Longbridge's note on the withdrawal, as shown in the app |
+| `statement_remark` | The note on the withdrawal's statement, as shown in the app |
+| `payment_method` | Payment method |
+| `bank_name`, `bank_name_en`, `bank_account`, `bank_account_name`, `swift_code` | Receiving bank, account (last 4 digits), account holder and SWIFT code |
+| `payee_address` | `{address, building, street, city, state, country, postcode}` |
+| `can_edit_card`, `can_edit_address` | Whether the receiving card or the payee address can still be changed |
+| `progress[]` | Progress steps in order: `{title, desc, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`. A step that has not happened has an estimate instead of a `time` |
+
+Fields with no value are omitted.
+
+## Requirements
+
+OAuth account permission required. See the [account permission setup](/docs/trade/trade-overview) guide.
