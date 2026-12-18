@@ -25,6 +25,7 @@
 
 interface Ctx {
   request: Request
+  env: { CANARY_ALLOWED_IPS?: string }
   next: (input?: Request | string, init?: RequestInit) => Promise<Response>
 }
 
@@ -119,6 +120,35 @@ const SITES: Record<string, Site> = {
     spa: 'https://developers-website-private-canary.pages.dev',
     session: 'https://assets-staging.wbrks.com',
   },
+}
+
+/**
+ * 只对内网开放的站点。允许的来源 IP 放在 Pages 加密变量 CANARY_ALLOWED_IPS 里
+ * （逗号或换行分隔；IPv4 写单个地址或 CIDR，IPv6 只认完整地址）。本仓库公开，
+ * 名单不能写进代码。变量缺失时名单为空，一律 403。
+ *
+ * 安全要求测试域名不对公网开放。测试域名的 DNS 在 Route 53，不是 Cloudflare zone，
+ * WAF / IP Access Rules / Zero Trust Access 都挂不上，只能在 Function 里拦。
+ * 静态资源（_routes.json 的 exclude）不进 Function，canary 流水线部署前会把 exclude 清空。
+ */
+const IP_ALLOWLIST_HOSTS = new Set(['open-canary.longbridge.xyz', 'longbridge-developers-canary.pages.dev'])
+
+function ipv4ToInt(ip: string): number | null {
+  const parts = ip.split('.')
+  if (parts.length !== 4 || !parts.every((p) => /^\d{1,3}$/.test(p) && Number(p) <= 255)) return null
+  return parts.reduce((n, p) => n * 256 + Number(p), 0)
+}
+
+function ipAllowed(ip: string, rules: string[]): boolean {
+  const n = ipv4ToInt(ip)
+  return rules.some((rule) => {
+    if (n === null) return rule === ip
+    const [base, bits = '32'] = rule.split('/')
+    const b = ipv4ToInt(base)
+    if (b === null) return false
+    const mask = Number(bits) === 0 ? 0 : (0xffffffff << (32 - Number(bits))) >>> 0
+    return ((n & mask) >>> 0) === ((b & mask) >>> 0)
+  })
 }
 
 /**
@@ -272,12 +302,21 @@ async function forward(target: string, request: Request, tag: string): Promise<R
   }
 }
 
-export const onRequest = async ({ request, next }: Ctx): Promise<Response> => {
+export const onRequest = async ({ request, env, next }: Ctx): Promise<Response> => {
   const url = new URL(request.url)
   const host = (request.headers.get('host') ?? url.hostname).split(':')[0].toLowerCase()
   const path = url.pathname
   const site = SITES[host]
   const mainSite = site?.installMainSite
+
+  // ⓪ 内网站点的来源 IP 校验，排在所有规则之前
+  const allowlist = (env.CANARY_ALLOWED_IPS ?? '').split(/[\s,]+/).filter(Boolean)
+  if (IP_ALLOWLIST_HOSTS.has(host) && !ipAllowed(request.headers.get('cf-connecting-ip') ?? '', allowlist)) {
+    return new Response('Forbidden', {
+      status: 403,
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
+    })
+  }
 
   // 规则顺序照搬 nginx：正则 location 按书写顺序取第一个命中（_release.conf），
   // `^~` 前缀优先于全部正则。顺序一变，/en/xxx、末尾斜杠这类路径的结果就会不同。
