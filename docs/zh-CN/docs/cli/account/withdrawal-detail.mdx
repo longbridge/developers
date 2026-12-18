@@ -20,7 +20,7 @@ longbridge withdrawal-detail 2000000
 
 参数是 [`longbridge withdrawals`](./withdrawals) 返回的出金 `id`，必须是数字；其他值会在发送请求前被拒绝。
 
-表格先列出各字段，再列出收款地址和处理进度：
+表格先列出各字段，再列出处理进度：
 
 ```
 Progress:
@@ -52,17 +52,14 @@ longbridge withdrawal-detail 2000000 --format json
   "bank_name": "中国银行（香港）",
   "bank_account": "****8901",
   "swift_code": "BKCHHKHH",
-  "payee_address": {
-    "city": "Hong Kong",
-    "country": "HK"
-  },
   "can_edit_card": false,
   "can_edit_address": false,
   "progress": [
-    { "title": "提交申请", "state": 1, "time": "2026-04-28T09:12:31+08:00" },
-    { "title": "审核中", "state": 1, "time": "2026-04-28T09:30:05+08:00" },
+    { "title": "提交申请", "done": true, "state": 1, "time": "2026-04-28T09:12:31+08:00" },
+    { "title": "审核中", "done": true, "state": 1, "time": "2026-04-28T09:30:05+08:00" },
     {
       "title": "已汇出",
+      "done": false,
       "state": 0,
       "estimate_time": "2026-04-29T18:00:00+08:00",
       "estimate_desc": "1 个工作日"
@@ -84,10 +81,9 @@ longbridge withdrawal-detail 2000000 --format json
 | `admin_remark` | 长桥对这笔出金的备注，与 App 上显示的一致 |
 | `statement_remark` | 结单上的备注，与 App 上显示的一致 |
 | `payment_method` | 付款方式 |
-| `bank_name`、`bank_name_en`、`bank_account`、`bank_account_name`、`swift_code` | 收款银行、账号（尾号 4 位）、户名和 SWIFT 代码 |
-| `payee_address` | `{address, building, street, city, state, country, postcode}` |
+| `bank_name`、`bank_name_en`、`bank_account`、`swift_code` | 收款银行、账号（尾号 4 位）和 SWIFT 代码。不返回收款人姓名和地址 |
 | `can_edit_card`、`can_edit_address` | 是否还能更换收款卡或修改收款地址 |
-| `progress[]` | 按顺序列出的处理进度：`{title, desc, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`。尚未发生的环节没有 `time`，改为给出预计时间 |
+| `progress[]` | 按顺序列出的处理进度：`{title, desc, done, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`。环节已发生时 `done` 为 `true`，并带有 `time`；`done` 为 `false` 的环节改为给出预计时间 |
 
 没有值的字段不会出现在输出中。
 

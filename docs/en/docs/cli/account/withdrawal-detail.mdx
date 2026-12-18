@@ -20,7 +20,7 @@ longbridge withdrawal-detail 2000000
 
 The argument is a withdrawal `id` from [`longbridge withdrawals`](./withdrawals). It must be the numeric id; anything else is rejected before a request is sent.
 
-The table lists the fields, then the payee address and the progress steps:
+The table lists the fields, then the progress steps:
 
 ```
 Progress:
@@ -52,17 +52,14 @@ longbridge withdrawal-detail 2000000 --format json
   "bank_name": "Bank of China (Hong Kong)",
   "bank_account": "****8901",
   "swift_code": "BKCHHKHH",
-  "payee_address": {
-    "city": "Hong Kong",
-    "country": "HK"
-  },
   "can_edit_card": false,
   "can_edit_address": false,
   "progress": [
-    { "title": "Submitted", "state": 1, "time": "2026-04-28T09:12:31+08:00" },
-    { "title": "Under review", "state": 1, "time": "2026-04-28T09:30:05+08:00" },
+    { "title": "Submitted", "done": true, "state": 1, "time": "2026-04-28T09:12:31+08:00" },
+    { "title": "Under review", "done": true, "state": 1, "time": "2026-04-28T09:30:05+08:00" },
     {
       "title": "Remitted",
+      "done": false,
       "state": 0,
       "estimate_time": "2026-04-29T18:00:00+08:00",
       "estimate_desc": "1 business day"
@@ -84,10 +81,9 @@ Example values are illustrative.
 | `admin_remark` | Longbridge's note on the withdrawal, as shown in the app |
 | `statement_remark` | The note on the withdrawal's statement, as shown in the app |
 | `payment_method` | Payment method |
-| `bank_name`, `bank_name_en`, `bank_account`, `bank_account_name`, `swift_code` | Receiving bank, account (last 4 digits), account holder and SWIFT code |
-| `payee_address` | `{address, building, street, city, state, country, postcode}` |
+| `bank_name`, `bank_name_en`, `bank_account`, `swift_code` | Receiving bank, account (last 4 digits) and SWIFT code. The payee's name and address are not returned |
 | `can_edit_card`, `can_edit_address` | Whether the receiving card or the payee address can still be changed |
-| `progress[]` | Progress steps in order: `{title, desc, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`. A step that has not happened has an estimate instead of a `time` |
+| `progress[]` | Progress steps in order: `{title, desc, done, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`. `done` is `true` once the step has happened (it then has a `time`); a step with `done: false` has an estimate instead |
 
 Fields with no value are omitted.
 
