@@ -20,13 +20,14 @@ longbridge withdrawal-detail 2000000
 
 參數是 [`longbridge withdrawals`](./withdrawals) 返回的出金 `id`，必須是數字；其他值會在發送請求前被拒絕。
 
-表格先列出各字段，再列出處理進度：
+表格先列出所有有值的字段，再列出處理進度，每個環節下方列出其子環節（此處為節選）：
 
 ```
 Progress:
 | step     | description | time                                  |
 |----------|-------------|---------------------------------------|
 | 提交申請 | -           | 2026-04-28 09:12                      |
+|   - 已受理 | -           | 2026-04-28 09:12                      |
 | 審核中   | -           | 2026-04-28 09:30                      |
 | 已匯出   | -           | expected 2026-04-29 18:00, 1 個工作日 |
 ```
@@ -86,6 +87,14 @@ longbridge withdrawal-detail 2000000 --format json
 | `progress[]` | 按順序列出的處理進度：`{title, desc, reached, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`。出金已到達該環節時 `reached` 為 `true`，並帶有 `time`，但這不代表該環節已完成；`reached` 為 `false` 的環節改為給出預計時間 |
 
 沒有值的字段不會出現在輸出中。
+
+## 錯誤
+
+| 提示 | 含義 |
+| --- | --- |
+| `invalid id '…'` | 參數不是數字 id，請求未發送 |
+| `no record with id … on this account` | 服務端沒有返回這個 id 的記錄。請使用 [`longbridge withdrawals`](./withdrawals) 返回的 id |
+| `could not look up id … (upstream code 2031000)` | 要麼這個 id 不屬於當前賬戶的出金記錄，要麼服務暫時不可用。這**不能**說明記錄不存在：請先核對 `longbridge withdrawals` 中的 id，再稍後重試 |
 
 ## 權限要求
 

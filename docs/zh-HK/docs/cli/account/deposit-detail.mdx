@@ -20,6 +20,8 @@ longbridge deposit-detail 1000000
 
 參數是 [`longbridge deposits`](./deposits) 返回的入金 `id`，必須是數字；其他值會在發送請求前被拒絕。
 
+表格列出所有有值的字段（此處為節選）：
+
 ```
 | field                    | value            |
 |--------------------------|------------------|
@@ -90,6 +92,14 @@ longbridge deposit-detail 1000000 --format json
 | `modify_fields` | 要求你修改的字段 |
 
 沒有值的字段不會出現在輸出中。憑證圖片不會輸出，只返回張數。
+
+## 錯誤
+
+| 提示 | 含義 |
+| --- | --- |
+| `invalid id '…'` | 參數不是數字 id，請求未發送 |
+| `no record with id … on this account` | 服務端沒有返回這個 id 的記錄。請使用 [`longbridge deposits`](./deposits) 返回的 id |
+| `could not look up id … (upstream code 203501)` | 要麼這個 id 不屬於當前賬戶的入金記錄，要麼服務暫時不可用。這**不能**說明記錄不存在：請先核對 `longbridge deposits` 中的 id，再稍後重試 |
 
 ## 權限要求
 

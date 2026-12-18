@@ -20,13 +20,14 @@ longbridge withdrawal-detail 2000000
 
 The argument is a withdrawal `id` from [`longbridge withdrawals`](./withdrawals). It must be the numeric id; anything else is rejected before a request is sent.
 
-The table lists the fields, then the progress steps:
+The table lists every field that has a value, then the progress steps, each followed by its sub-steps (abridged here):
 
 ```
 Progress:
 | step         | description | time                                      |
 |--------------|-------------|-------------------------------------------|
 | Submitted    | -           | 2026-04-28 09:12                          |
+|   - Received | -           | 2026-04-28 09:12                          |
 | Under review | -           | 2026-04-28 09:30                          |
 | Remitted     | -           | expected 2026-04-29 18:00, 1 business day |
 ```
@@ -86,6 +87,14 @@ Example values are illustrative.
 | `progress[]` | Progress steps in order: `{title, desc, reached, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`. `reached` is `true` once the withdrawal has got to the step (it then has a `time`) — this does not mean the step has finished; a step with `reached: false` has an estimate instead |
 
 Fields with no value are omitted.
+
+## Errors
+
+| Message | Meaning |
+| --- | --- |
+| `invalid id '…'` | The argument is not a numeric id. Nothing was sent |
+| `no record with id … on this account` | The server returned no record for this id. Use an id from [`longbridge withdrawals`](./withdrawals) |
+| `could not look up id … (upstream code 2031000)` | Either the id is not one of this account's withdrawals, or the service is temporarily unavailable. This does **not** prove the record does not exist: check the id against `longbridge withdrawals`, then retry later |
 
 ## Requirements
 

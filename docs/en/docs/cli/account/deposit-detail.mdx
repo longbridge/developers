@@ -20,6 +20,8 @@ longbridge deposit-detail 1000000
 
 The argument is a deposit `id` from [`longbridge deposits`](./deposits). It must be the numeric id; anything else is rejected before a request is sent.
 
+The table lists every field that has a value (abridged here):
+
 ```
 | field                    | value            |
 |--------------------------|------------------|
@@ -90,6 +92,14 @@ Example values are illustrative.
 | `modify_fields` | Fields you are asked to correct |
 
 Fields with no value are omitted. Receipt images are never printed, only their count.
+
+## Errors
+
+| Message | Meaning |
+| --- | --- |
+| `invalid id '…'` | The argument is not a numeric id. Nothing was sent |
+| `no record with id … on this account` | The server returned no record for this id. Use an id from [`longbridge deposits`](./deposits) |
+| `could not look up id … (upstream code 203501)` | Either the id is not one of this account's deposits, or the service is temporarily unavailable. This does **not** prove the record does not exist: check the id against `longbridge deposits`, then retry later |
 
 ## Requirements
 
