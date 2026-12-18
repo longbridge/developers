@@ -49,19 +49,18 @@ longbridge withdrawal-detail 2000000 --format json
   "state": 1,
   "state_label": "processing",
   "state_description": "處理中",
-  "admin_remark": "預計下一個工作日內到賬",
+  "admin_remark": "請上傳顯示匯款記錄的銀行流水",
   "bank_name": "中國銀行（香港）",
   "bank_account": "****8901",
   "swift_code": "BKCHHKHH",
   "can_edit_card": false,
   "can_edit_address": false,
   "progress": [
-    { "title": "提交申請", "reached": true, "state": 1, "time": "2026-04-28T09:12:31+08:00" },
-    { "title": "審核中", "reached": true, "state": 1, "time": "2026-04-28T09:30:05+08:00" },
+    { "title": "提交申請", "reached": true, "time": "2026-04-28T09:12:31+08:00" },
+    { "title": "審核中", "reached": true, "time": "2026-04-28T09:30:05+08:00" },
     {
       "title": "已匯出",
       "reached": false,
-      "state": 0,
       "estimate_time": "2026-04-29T18:00:00+08:00",
       "estimate_desc": "1 個工作日"
     }
@@ -84,7 +83,7 @@ longbridge withdrawal-detail 2000000 --format json
 | `payment_method` | 付款方式 |
 | `bank_name`、`bank_name_en`、`bank_account`、`swift_code` | 收款銀行、賬號（尾號 4 位）和 SWIFT 代碼。不返回收款人姓名和地址 |
 | `can_edit_card`、`can_edit_address` | 是否還能更換收款卡或修改收款地址 |
-| `progress[]` | 按順序列出的處理進度：`{title, desc, reached, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`。出金已到達該環節時 `reached` 為 `true`，並帶有 `time`，但這不代表該環節已完成；`reached` 為 `false` 的環節改為給出預計時間 |
+| `progress[]` | 按順序列出的處理進度：`{title, desc, reached, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`。出金已到達該環節時 `reached` 為 `true`，並帶有 `time`，但這不代表該環節已完成；`reached` 為 `false` 的環節可能給出預計時間，但預計時間不是承諾 |
 
 沒有值的字段不會出現在輸出中。
 
@@ -93,8 +92,7 @@ longbridge withdrawal-detail 2000000 --format json
 | 提示 | 含義 |
 | --- | --- |
 | `invalid id '…'` | 參數不是數字 id，請求未發送 |
-| `no record with id … on this account` | 服務端沒有返回這個 id 的記錄。請使用 [`longbridge withdrawals`](./withdrawals) 返回的 id |
-| `could not look up id … (upstream code 2031000)` | 要麼這個 id 不屬於當前賬戶的出金記錄，要麼服務暫時不可用。這**不能**說明記錄不存在：請先核對 `longbridge withdrawals` 中的 id，再稍後重試 |
+| `could not look up id …` | 要麼這個 id 不屬於當前賬戶的出金記錄，要麼服務暫時不可用。這**不能**說明記錄不存在：請先核對 `longbridge withdrawals` 中的 id，再稍後重試 |
 
 ## 權限要求
 

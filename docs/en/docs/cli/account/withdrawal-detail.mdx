@@ -49,19 +49,18 @@ longbridge withdrawal-detail 2000000 --format json
   "state": 1,
   "state_label": "processing",
   "state_description": "Processing",
-  "admin_remark": "Expected to arrive by the end of the next business day",
+  "admin_remark": "Please upload a bank statement showing the remittance",
   "bank_name": "Bank of China (Hong Kong)",
   "bank_account": "****8901",
   "swift_code": "BKCHHKHH",
   "can_edit_card": false,
   "can_edit_address": false,
   "progress": [
-    { "title": "Submitted", "reached": true, "state": 1, "time": "2026-04-28T09:12:31+08:00" },
-    { "title": "Under review", "reached": true, "state": 1, "time": "2026-04-28T09:30:05+08:00" },
+    { "title": "Submitted", "reached": true, "time": "2026-04-28T09:12:31+08:00" },
+    { "title": "Under review", "reached": true, "time": "2026-04-28T09:30:05+08:00" },
     {
       "title": "Remitted",
       "reached": false,
-      "state": 0,
       "estimate_time": "2026-04-29T18:00:00+08:00",
       "estimate_desc": "1 business day"
     }
@@ -84,7 +83,7 @@ Example values are illustrative.
 | `payment_method` | Payment method |
 | `bank_name`, `bank_name_en`, `bank_account`, `swift_code` | Receiving bank, account (last 4 digits) and SWIFT code. The payee's name and address are not returned |
 | `can_edit_card`, `can_edit_address` | Whether the receiving card or the payee address can still be changed |
-| `progress[]` | Progress steps in order: `{title, desc, reached, state, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`. `reached` is `true` once the withdrawal has got to the step (it then has a `time`) — this does not mean the step has finished; a step with `reached: false` has an estimate instead |
+| `progress[]` | Progress steps in order: `{title, desc, reached, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`. `reached` is `true` once the withdrawal has got to the step (it then has a `time`) — this does not mean the step has finished; a step with `reached: false` may have an estimate instead, which is not a promise |
 
 Fields with no value are omitted.
 
@@ -93,8 +92,7 @@ Fields with no value are omitted.
 | Message | Meaning |
 | --- | --- |
 | `invalid id '…'` | The argument is not a numeric id. Nothing was sent |
-| `no record with id … on this account` | The server returned no record for this id. Use an id from [`longbridge withdrawals`](./withdrawals) |
-| `could not look up id … (upstream code 2031000)` | Either the id is not one of this account's withdrawals, or the service is temporarily unavailable. This does **not** prove the record does not exist: check the id against `longbridge withdrawals`, then retry later |
+| `could not look up id …` | Either the id is not one of this account's withdrawals, or the service is temporarily unavailable. This does **not** prove the record does not exist: check the id against `longbridge withdrawals`, then retry later |
 
 ## Requirements
 

@@ -98,8 +98,7 @@ longbridge deposit-detail 1000000 --format json
 | 提示 | 含义 |
 | --- | --- |
 | `invalid id '…'` | 参数不是数字 id，请求未发送 |
-| `no record with id … on this account` | 服务端没有返回这个 id 的记录。请使用 [`longbridge deposits`](./deposits) 返回的 id |
-| `could not look up id … (upstream code 203501)` | 要么这个 id 不属于当前账户的入金记录，要么服务暂时不可用。这**不能**说明记录不存在：请先核对 `longbridge deposits` 中的 id，再稍后重试 |
+| `could not look up id …` | 要么这个 id 不属于当前账户的入金记录，要么服务暂时不可用。这**不能**说明记录不存在：请先核对 `longbridge deposits` 中的 id，再稍后重试 |
 
 ## 权限要求
 

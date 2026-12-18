@@ -98,8 +98,7 @@ Fields with no value are omitted. Receipt images are never printed, only their c
 | Message | Meaning |
 | --- | --- |
 | `invalid id '…'` | The argument is not a numeric id. Nothing was sent |
-| `no record with id … on this account` | The server returned no record for this id. Use an id from [`longbridge deposits`](./deposits) |
-| `could not look up id … (upstream code 203501)` | Either the id is not one of this account's deposits, or the service is temporarily unavailable. This does **not** prove the record does not exist: check the id against `longbridge deposits`, then retry later |
+| `could not look up id …` | Either the id is not one of this account's deposits, or the service is temporarily unavailable. This does **not** prove the record does not exist: check the id against `longbridge deposits`, then retry later |
 
 ## Requirements
 
