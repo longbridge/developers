@@ -19,7 +19,7 @@ export const locale: CatalogLocale = {
       tools: 8,
       tagType: 'hot',
       name: 'Market Data',
-      desc: 'Real-time quotes, K-lines, order book, capital flow, market temperature, FX rates, IPO calendar, and ADR premium for HK/US/A-share/SG.',
+      desc: 'Real-time quotes, K-lines, order book, capital flow, market temperature, FX rates, IPO calendar, and ADR premium for HK/US/A-share (Singapore: reference data only, no real-time quotes).',
       prompt: 'Get NVDA\'s current price, 6-month daily chart, and today\'s capital flow.',
     },
     {
