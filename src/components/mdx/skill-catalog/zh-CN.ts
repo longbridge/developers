@@ -19,7 +19,7 @@ export const locale: CatalogLocale = {
       tools: 8,
       tagType: 'hot',
       name: '行情数据',
-      desc: '实时报价、K 线、盘口、资金流、市场温度、汇率、IPO 日历、ADR 溢价，覆盖港 / 美 / A 股 / 新加坡。',
+      desc: '实时报价、K 线、盘口、资金流、市场温度、汇率、IPO 日历、ADR 溢价，覆盖港 / 美 / A 股（新加坡仅提供标的资料，暂不提供实时行情）。',
       prompt: 'NVDA 现价、近半年日 K 和今日资金流给我看看。',
     },
     {
