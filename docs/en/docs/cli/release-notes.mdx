@@ -7,14 +7,14 @@ sidebar_icon: newspaper
 
 # Release Notes
 
-### [v0.36.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.36.0)
+### [v0.35.1](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.35.1)
 
 - **`deposits detail <ID>` and `withdrawals detail <ID>`** replace v0.35.0's `deposit-detail` / `withdrawal-detail`, as subcommands of the list commands (like `dividend detail`). See [Deposit details](/docs/cli/account/deposits#deposit-details) and [Withdrawal details](/docs/cli/account/withdrawals#withdrawal-details). The old names still work in this release: in table mode they print a warning on stderr, and with `--format json` a failed call names the new form in `hints`. They will be removed in a later release
 - **`deposits 123` / `withdrawals 88` point to `detail`** — an id (or a near miss of `detail`, such as `detial`) without the subcommand fails before any request, naming the `detail` form to run; the exit code is 2, like other usage errors
 
 ### [v0.35.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.35.0)
 
-- **`deposit-detail <ID>` and `withdrawal-detail <ID>`** — one deposit's or withdrawal's details, by the id from `deposits` / `withdrawals`: why a deposit was rejected or is held, the receiving bank and the fee; a withdrawal's notes and its processing steps with sub-steps. Bank accounts show only their last 4 digits. Hong Kong (AP) accounts only. Renamed in v0.36.0
+- **`deposit-detail <ID>` and `withdrawal-detail <ID>`** — one deposit's or withdrawal's details, by the id from `deposits` / `withdrawals`: why a deposit was rejected or is held, the receiving bank and the fee; a withdrawal's notes and its processing steps with sub-steps. Bank accounts show only their last 4 digits. Hong Kong (AP) accounts only. Renamed in v0.35.1
 - **SDK moved to 5.8**
 
 ### [v0.34.1](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.34.1)
