@@ -12,11 +12,6 @@ sidebar_icon: newspaper
 - **`deposits detail <ID>` 和 `withdrawals detail <ID>`** 取代 v0.35.0 的 `deposit-detail` / `withdrawal-detail`，改为列表命令的子命令（与 `dividend detail` 一致）。详见[入金详情](/zh-CN/docs/cli/account/deposits#deposit-details)和[出金详情](/zh-CN/docs/cli/account/withdrawals#withdrawal-details)。旧命令名在本版本仍可使用：表格模式下会在 stderr 输出提示，`--format json` 下调用失败时会在 `hints` 里给出新写法。旧命令名将在后续版本移除
 - **`deposits 123` / `withdrawals 88` 会提示改用 `detail`** — 只写 id（或把 `detail` 拼错，如 `detial`）时，命令在发出任何请求前失败，并给出应执行的 `detail` 写法；退出码为 2，与其他用法错误一致
 
-### [v0.35.0](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.35.0)
-
-- **`deposit-detail <ID>` 和 `withdrawal-detail <ID>`** — 按 `deposits` / `withdrawals` 返回的 id 查看单笔入金或出金的详情：入金被驳回或卡住的原因、收款银行和手续费；出金的备注及处理环节（含子环节）。银行账号只显示后 4 位。仅支持香港（AP）账户。已在 v0.35.1 改名
-- **SDK 升级到 5.8**
-
 ### [v0.34.1](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.34.1)
 
 - **时间条件单** — `order buy` / `order sell` 新增 `--delayed-until`（Unix 秒或带时区的 RFC3339 时间，最长 90 天），订单先挂起，到时自动提交。`order replace --delayed-until` 修改提交时间，传 `clear` 则立即提交；修改时须同时传订单的价格参数（`--price`，`MIT` 为 `--trigger-price`，`LIT` 两者都要）。详见[定时下单](/zh-CN/docs/cli/orders/order#定时下单)
