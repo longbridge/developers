@@ -7,6 +7,11 @@ sidebar_icon: newspaper
 
 # Release Notes
 
+### [v0.35.1](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.35.1)
+
+- **`deposits detail <ID>` and `withdrawals detail <ID>`** replace v0.35.0's `deposit-detail` / `withdrawal-detail`, as subcommands of the list commands (like `dividend detail`). See [Deposit details](/docs/cli/account/deposits#deposit-details) and [Withdrawal details](/docs/cli/account/withdrawals#withdrawal-details). The old names still work in this release: in table mode they print a warning on stderr, and with `--format json` a failed call names the new form in `hints`. They will be removed in a later release
+- **`deposits 123` / `withdrawals 88` point to `detail`** — an id (or a near miss of `detail`, such as `detial`) without the subcommand fails before any request, naming the `detail` form to run; the exit code is 2, like other usage errors
+
 ### [v0.34.1](https://github.com/longbridge/longbridge-terminal/releases/tag/v0.34.1)
 
 - **Time-condition orders** — `order buy` / `order sell` take `--delayed-until` (Unix seconds or an RFC3339 time with an offset, up to 90 days ahead): the order is held and submitted at that time. `order replace --delayed-until` changes the time, or `clear` submits it now; with it, pass the order's price flags (`--price`, `--trigger-price` for `MIT`, both for `LIT`). See [Schedule an order](/docs/cli/orders/order#schedule-an-order)

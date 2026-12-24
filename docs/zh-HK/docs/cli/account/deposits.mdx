@@ -115,7 +115,99 @@ longbridge deposits --page 2 --count 20
 
 只返回上述字段；沒有值的字段不會出現在 JSON 中，而不是輸出為 `null` 或空字符串（例如沒有參考號的入金不含 `reference_no`）。
 
-`has_more` 為 `true` 表示返回了滿頁（按實際發送的每頁條數計算，最多 20 條），可繼續取下一頁。沒有可靠的總條數，因此輸出中沒有 `total`。憑證圖片不會輸出，只返回張數。
+`has_more` 為 `true` 表示返回了滿頁（按實際發送的每頁條數計算，最多 20 條），可繼續取下一頁。沒有可靠的總條數，因此輸出中沒有 `total`。憑證圖片不會輸出，只返回張數。單筆入金被駁回或卡住的原因請用 [`deposits detail`](#deposit-details)。
+
+## 入金詳情 {#deposit-details}
+
+查看單筆入金的詳情：被駁回或卡住的原因、收款銀行和手續費。這些信息在 `deposits` 列表裡都沒有。
+
+### 基本用法
+
+```bash
+longbridge deposits detail 1000000
+```
+
+參數是 `longbridge deposits` 返回的入金 `id`，必須是數字；其他值會在發送請求前被拒絕。
+
+表格列出所有有值的字段（此處為節選）：
+
+```
+| field                    | value            |
+|--------------------------|------------------|
+| id                       | 1000000          |
+| created_at               | 2026-03-27 10:54 |
+| currency                 | HKD              |
+| amount                   | 10000.00         |
+| receivable_amount        | 0                |
+| state_label              | rejected         |
+| remark                   | 姓名與賬戶不符   |
+| bank_operation_type_name | FPS              |
+| receiving_bank_name      | HSBC             |
+| receiving_bank_account   | ****6789         |
+```
+
+### 示例
+
+#### 入金為什麼被駁回？
+
+```bash
+longbridge deposits --states 5
+longbridge deposits detail 1000000 --format json
+```
+
+```json
+{
+  "id": "1000000",
+  "created_at": "2026-03-27T10:54:02+08:00",
+  "currency": "HKD",
+  "amount": "10000.00",
+  "receivable_amount": "0",
+  "fee": "0",
+  "state": "已駁回",
+  "state_code": 5,
+  "state_label": "rejected",
+  "sub_state_code": 0,
+  "remark": "姓名與賬戶不符",
+  "bank_operation_type_name": "FPS",
+  "can_cancel": false,
+  "receiving_bank_name": "HSBC",
+  "receiving_bank_account": "****6789",
+  "paying_bank_name": "中國銀行（香港）",
+  "paying_bank_account": "****8901",
+  "voucher_count": 1
+}
+```
+
+示例值僅供參考。
+
+### 輸出字段
+
+| 字段 | 說明 |
+| --- | --- |
+| `id`、`order_id`、`reference_no` | 入金 id、訂單號和參考號 |
+| `created_at`、`updated_at`、`credited_at` | 申請時間、最後更新時間和入賬時間 |
+| `currency`、`amount` | 你申報 / 申請的金額。金額為十進制字符串 |
+| `receivable_amount` | 長橋收款銀行實際收到的金額；`0` 表示尚未收到 |
+| `fee` | 手續費 |
+| `state`、`state_code`、`state_label` | 狀態文字、原始狀態碼及其標籤（`processing` / `credited` / `failed` / `cancelled` / `invalidated` / `rejected`） |
+| `sub_state_code` | 子狀態碼 |
+| `remark` | 審核備註，例如入金被駁回的原因。僅在允許向你展示且入金未到賬時返回，規則與長橋 App 一致。沒有備註時，請在 App 中查看或聯繫客服了解原因 |
+| `bank_operation_type_name` | 入金方式，如 eDDA、FPS、銀行轉賬 |
+| `can_cancel` | 是否還能撤銷 |
+| `receiving_bank_name`、`receiving_bank_account`、`receiving_account_name` | 長橋收款銀行、賬號（尾號 4 位）和戶名 |
+| `fps_account` | 轉數快收款賬號 |
+| `paying_bank_name`、`paying_bank_account`、`paying_bank_swift_code` | 你的付款銀行、賬號（尾號 4 位）和 SWIFT 代碼 |
+| `voucher_count` | 已上傳的憑證張數 |
+| `modify_fields` | 要求你修改的字段 |
+
+沒有值的字段不會出現在輸出中。憑證圖片不會輸出，只返回張數。
+
+### 錯誤
+
+| 提示 | 含義 |
+| --- | --- |
+| `invalid id '…'` | 參數不是數字 id，請求未發送 |
+| `could not look up id …` | 要麼這個 id 不屬於當前賬戶的入金記錄，要麼服務暫時不可用。這**不能**說明記錄不存在：請先核對 `longbridge deposits` 中的 id，再稍後重試 |
 
 ## 權限要求
 

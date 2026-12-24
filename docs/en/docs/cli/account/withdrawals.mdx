@@ -99,7 +99,93 @@ Each entry in `list[]` has:
 
 Only the fields above are returned, and fields with no value are omitted from the JSON — they are not printed as `null` or an empty string. For example, old records carry no `fee` at all.
 
-`total` is the number of matching records. `has_more` is `true` when a full page came back — ask for the next page. An estimated processing time and back-office remarks are not available.
+`total` is the number of matching records. `has_more` is `true` when a full page came back — ask for the next page. For one withdrawal's notes, progress steps and expected arrival, use [`withdrawals detail`](#withdrawal-details).
+
+## Withdrawal details {#withdrawal-details}
+
+Show one withdrawal's details: Longbridge's note on it, where it is in processing, and when it is expected to arrive. The `withdrawals` list has none of these.
+
+### Basic Usage
+
+```bash
+longbridge withdrawals detail 2000000
+```
+
+The argument is a withdrawal `id` from `longbridge withdrawals`. It must be the numeric id; anything else is rejected before a request is sent.
+
+The table lists every field that has a value, then the progress steps, each followed by its sub-steps (abridged here):
+
+```
+Progress:
+| step         | description | time                                      |
+|--------------|-------------|-------------------------------------------|
+| Submitted    | -           | 2026-04-28 09:12                          |
+|   - Received | -           | 2026-04-28 09:12                          |
+| Under review | -           | 2026-04-28 09:30                          |
+| Remitted     | -           | expected 2026-04-29 18:00, 1 business day |
+```
+
+### Examples
+
+```bash
+longbridge withdrawals
+longbridge withdrawals detail 2000000 --format json
+```
+
+```json
+{
+  "id": "2000000",
+  "created_at": "2026-04-28T09:12:31+08:00",
+  "currency": "HKD",
+  "amount": "5000.00",
+  "fee": "0",
+  "state": 1,
+  "state_label": "processing",
+  "state_description": "Processing",
+  "admin_remark": "Please upload a bank statement showing the remittance",
+  "bank_name": "Bank of China (Hong Kong)",
+  "bank_account": "****8901",
+  "swift_code": "BKCHHKHH",
+  "can_edit_card": false,
+  "can_edit_address": false,
+  "progress": [
+    { "title": "Submitted", "reached": true, "time": "2026-04-28T09:12:31+08:00" },
+    { "title": "Under review", "reached": true, "time": "2026-04-28T09:30:05+08:00" },
+    {
+      "title": "Remitted",
+      "reached": false,
+      "estimate_time": "2026-04-29T18:00:00+08:00",
+      "estimate_desc": "1 business day"
+    }
+  ]
+}
+```
+
+Example values are illustrative.
+
+### Output fields
+
+| Field | Description |
+| --- | --- |
+| `id`, `order_id` | Withdrawal id and order id |
+| `created_at`, `updated_at` | When the withdrawal was applied for and last updated |
+| `currency`, `amount`, `fee`, `mmf_fee` | Amount applied for, fee and money-market fund fee. Amounts are decimal strings |
+| `state`, `state_label`, `state_description` | Raw state code, its label, and the status text as the app shows it |
+| `admin_remark` | Longbridge's note on the withdrawal, as shown in the app |
+| `statement_remark` | The note on the withdrawal's statement, as shown in the app |
+| `payment_method` | Payment method |
+| `bank_name`, `bank_name_en`, `bank_account`, `swift_code` | Receiving bank, account (last 4 digits) and SWIFT code. The payee's name and address are not returned |
+| `can_edit_card`, `can_edit_address` | Whether the receiving card or the payee address can still be changed |
+| `progress[]` | Progress steps in order: `{title, desc, reached, time, estimate_time, estimate_desc, sub_steps[]{title, time}}`. `reached` is `true` once the withdrawal has got to the step (it then has a `time`) — this does not mean the step has finished; a step with `reached: false` may have an estimate instead, which is not a promise |
+
+Fields with no value are omitted.
+
+### Errors
+
+| Message | Meaning |
+| --- | --- |
+| `invalid id '…'` | The argument is not a numeric id. Nothing was sent |
+| `could not look up id …` | Either the id is not one of this account's withdrawals, or the service is temporarily unavailable. This does **not** prove the record does not exist: check the id against `longbridge withdrawals`, then retry later |
 
 ## Requirements
 
