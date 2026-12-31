@@ -19,6 +19,38 @@ longbridge finance-calendar report --market US
 
 <SDKLinks module="calendar" klass="CalendarContext" method="finance_calendar" />
 
+## Check the Earnings Calendar with an AI Assistant
+
+After you connect [Longbridge MCP](/docs/mcp) to ChatGPT, Claude, Cursor or another AI client, you can ask for the earnings calendar in plain language. The assistant calls the `finance_calendar` tool with `category` set to `report`. Include the market and the dates in your question, for example:
+
+```text
+List the US companies reporting earnings over the next 7 days, grouped by day.
+```
+
+```text
+Which Hong Kong companies report earnings in the first half of next month?
+```
+
+```text
+Get the US earnings calendar for the next 14 days and tell me which days have an incomplete list.
+```
+
+The tool groups events by day and returns these fields:
+
+| Field | Description |
+| ----- | ----------- |
+| `list[].date` | The day the events are grouped under, in UTC+8 |
+| `list[].count` | Number of events on that day |
+| `list[].infos[]` | Events returned for that day. Fewer items than `count` means the day is incomplete |
+| `list[].infos[].datetime` | Event time in the market's local time. Use this field to compare dates |
+| `list[].infos[].date` | Date as display text |
+
+Limits to keep in mind:
+
+- One call covers at most 31 days. A longer range returns only the first 31 days, marked `partial: true`, so ask for longer periods in segments.
+- Always name a market. Earnings results are truncated when no market is given. The `market` values this tool accepts are `US`, `HK`, `CN`, `SG`, `JP`, `UK`, `DE` and `AU`.
+- US events after noon Eastern Time are grouped under the next day in `list[].date`. Check `datetime` for the local date.
+
 
 ## Parameters
 

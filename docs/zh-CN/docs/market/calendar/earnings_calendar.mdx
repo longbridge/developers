@@ -19,6 +19,38 @@ longbridge finance-calendar report --market US
 
 <SDKLinks module="calendar" klass="CalendarContext" method="finance_calendar" />
 
+## 让 AI 助手查财报日历
+
+在 ChatGPT、Claude、Cursor 等 AI 客户端连接 [Longbridge MCP](/zh-CN/docs/mcp) 后，可以直接用自然语言查财报日历。AI 助手会调用 `finance_calendar` 工具，并把 `category` 设为 `report`。提问时写明市场和日期，例如：
+
+```text
+列出未来 7 天要发布财报的美股公司，按日期分组。
+```
+
+```text
+下个月上半月有哪些港股公司发布财报？
+```
+
+```text
+查未来 14 天的美股财报日历，并告诉我哪几天的名单不完整。
+```
+
+工具按日期分组返回以下字段：
+
+| 字段 | 说明 |
+| ---- | ---- |
+| `list[].date` | 事件所在分组的日期，按 UTC+8 计 |
+| `list[].count` | 当天的事件数 |
+| `list[].infos[]` | 当天返回的事件。条数少于 `count` 表示当天不完整 |
+| `list[].infos[].datetime` | 事件时间，为市场当地时间。比较日期时用这个字段 |
+| `list[].infos[].date` | 用于展示的日期文字 |
+
+使用时注意以下限制：
+
+- 一次最多查 31 天。范围更长时只返回前 31 天，并带 `partial: true`，更长的时间段请分段查询。
+- 提问时要说明市场，不说明时财报结果会被截断。该工具的 `market` 可选值为 `US`、`HK`、`CN`、`SG`、`JP`、`UK`、`DE`、`AU`。
+- 美东时间中午以后的美股事件，`list[].date` 会落在后一天，当地日期以 `datetime` 为准。
+
 
 ## Parameters
 
