@@ -190,6 +190,27 @@ Settings → MCP Servers → 添加 Remote MCP Server，填入 `https://mcp.long
 
 ![](https://assets.lbctrl.com/uploads/f3aa3f71-c7a1-48b3-91dc-ea82a7018b53/scr-20260625-ttzy.png)
 
+## Agent Foundation (a13n)
+
+在 Service Console 中開啟 **Connections → New connection**，選擇 **Longbridge** 預設，然後在瀏覽器中授權。
+
+在 Harness UI 中，將以下 Streamable HTTP 設定儲存為 `mcp/longbridge.yaml`，其中 `mcp/` 目錄與 `a13n-harness-ui.yaml` 位於同一層：
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-longbridge
+name: Longbridge
+transport:
+  url: https://mcp.longbridge.com
+  oauth:
+    registration: dcr
+```
+
+開啟 **Settings → Connections → MCP servers**，選擇 **Longbridge**，點擊 **Connect** 完成 OAuth 授權。使用工具前，在 **Chat options → Connections** 中選取該伺服器。
+
+參閱 [Agent Foundation 的 Longbridge 設定](https://a13n.dev/integrations/#longbridge)。
+
 ## 下一步
 
 - 了解 [OAuth 授權流程](/zh-HK/docs/mcp/authorization)；如客戶端無法開啟瀏覽器，可改用授權碼授權
