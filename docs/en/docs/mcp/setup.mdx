@@ -190,6 +190,27 @@ In Manus, open the **Plugins** window, click the **Create** button on the right 
 
 ![](https://assets.lbctrl.com/uploads/f3aa3f71-c7a1-48b3-91dc-ea82a7018b53/scr-20260625-ttzy.png)
 
+## Agent Foundation (a13n)
+
+In the Service Console, open **Connections → New connection**, select the **Longbridge** preset, and authorize the connection in your browser.
+
+In Harness UI, save this Streamable HTTP configuration as `mcp/longbridge.yaml` beside `a13n-harness-ui.yaml`:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-longbridge
+name: Longbridge
+transport:
+  url: https://mcp.longbridge.com
+  oauth:
+    registration: dcr
+```
+
+Open **Settings → Connections → MCP servers**, select **Longbridge**, and click **Connect** to complete OAuth. Select the server under **Chat options → Connections** before using its tools.
+
+See the [Agent Foundation Longbridge configuration](https://a13n.dev/integrations/#longbridge).
+
 ## Next steps
 
 - Learn how the [OAuth authorization flow](/docs/mcp/authorization) works, or use an Agent Auth Code if your client can't open a browser
